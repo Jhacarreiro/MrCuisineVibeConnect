@@ -1,4 +1,4 @@
-# Themes: palette foundation and preferences (steps 2–4)
+# Themes: palette foundation and preferences (steps 2–5)
 
 `Ui` owns the active `ThemePalette` and exposes the existing colour accessors.
 The static definitions live alongside it in `ui/ThemePalette.kt`; there is no
@@ -24,8 +24,8 @@ second preference store, hardware writer or companion protocol change.
   gradient/highlight with 2 reference pixels of native elevation. Flat Dark has
   no gradient variation or elevation. Only `Ui.card` opts into card effects;
   bespoke screen cards are not silently restyled. No geometry changes.
-- Settings › Screen exposes the named themes and a screen-colour reset. Ring
-  theme defaults and home-screen images remain separate work.
+- Settings › Screen exposes named themes and a screen-colour reset. Decorative
+  ring defaults are described in step 5; home-screen images remain separate work.
 
 ## Colour audit
 
@@ -112,7 +112,7 @@ Step 3 implementation is complete. Hardware acceptance remains pending.
   themes, activity recreation, same-theme selection, reset ownership and FR/EN/ES
   language changes. Native 1024×600 renders are generated for visual review.
 
-Next: step 5, theme defaults for knob lighting. Real-device visual, restart and
+Step 5 adds decorative ring defaults below. Real-device visual, restart and
 performance acceptance remains pending.
 
 ### Step 4 verification
@@ -129,3 +129,35 @@ performance acceptance remains pending.
 
 Step 4 implementation is complete. No robot installation or hardware validation
 was performed.
+
+## Step 5: decorative ring defaults
+
+Progress checklist: [THEMES_PLAN.md](THEMES_PLAN.md).
+
+- Palettes supply awake/standby tint defaults: white for Original, Light and Flat
+  Dark, warm yellow for Christmas. There are no automatic brightness changes.
+- `Prefs` resolves only missing tint keys from the theme. Explicit selections,
+  including white and custom mixes, survive theme changes and reopening preferences.
+  Awake and standby overrides are independent. No new preference store is added.
+- Status colours remain authoritative. With “Colours on the knob” enabled, the
+  existing white idle/standby and red/yellow/green/cyan signals remain unchanged.
+  Theme colours apply only when the user has disabled that existing status mode.
+- “Theme colours” on the ring settings screen clears only the two tint overrides.
+  It preserves brightness, the status switch and saved custom mixes. The screen's
+  existing preview/sync path applies the result; no new hardware writer is introduced.
+- Screen-colour reset still affects only the screen. Legacy standby migration,
+  off state and brightness clamp are unchanged. Phone protocol/core sources are unchanged.
+- Intentional change: users without explicit decorative tint choices now follow
+  their palette while status mode is off. Theme selection never erases ring overrides.
+
+### Step 5 verification
+
+- `:core:test`: 573 tests, 571 passed, 2 skipped (opt-in benchmark and SDK twin).
+- Focused Android suite: all 29 passed (`ThemeRingTest`, `ThemeSettingsTest`,
+  `ThemePreferencesTest`, `ThemePaletteTest`, `ThemeCatalogTest`,
+  `PhoneSetsAppearanceTest`, and the existing `knobLightHasItsOwnScreen` regression).
+- Connect and Smart release builds passed.
+- Native FR/EN/ES knob settings renders reviewed at 1024×600 without clipped controls.
+
+Step 5 implementation is complete; the repository plan is updated. Physical LED
+colour appearance, device restarts and performance still need robot acceptance.

@@ -2,6 +2,7 @@ package app.toque.ui
 
 import app.toque.core.i18n.tr
 import app.toque.core.i18n.trKey
+import app.toque.core.ring.RingLook
 
 /** Complete built-in palette. IDs are persisted; names are translated only when displayed. */
 data class ThemePalette(
@@ -33,6 +34,9 @@ data class ThemePalette(
     val cardElevation: Float = 0f,
     val cardHighlight: Int = 0,
     val faultBackground: Int = 0xFF3A1416.toInt(),
+    // Decorative defaults only; RingLook keeps the status-colour contract authoritative.
+    val ringTint: RingLook.Tint = RingLook.Tint.WHITE,
+    val ringStandbyTint: RingLook.Tint = RingLook.Tint.WHITE,
     val faultBorder: Int = 0xFF6B2529.toInt(),
 ) {
     enum class Direction { DIAGONAL, VERTICAL }
@@ -115,6 +119,7 @@ internal object ThemePalettes {
         backgroundDirection = ThemePalette.Direction.VERTICAL,
         surfaceGradient = listOf(0xFF173126.toInt(), 0xFF10271F.toInt()),
         cardElevation = 2f, cardHighlight = 0x335ED6A3,
+        ringTint = RingLook.Tint.YELLOW, ringStandbyTint = RingLook.Tint.YELLOW,
         accent = 0xFFFFB547.toInt(), onAccent = 0xFF1E1508.toInt(),
     )
     val all: List<ThemePalette> = listOf(original, light, flatDark, christmas)

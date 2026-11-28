@@ -168,7 +168,9 @@ class Prefs(context: Context) {
     /** Luminosité de l'anneau allumé : niveau 1 à 5 ; 0 tant que rien n'a été choisi (le blanc propre au robot). */
     var ringLevel: Int by intPref("ringLevel", 0)
     /** Couleur de l'anneau allumé quand le code couleur est coupé (clé de [RingLook.Tint]). */
-    var ringTint: String by stringPref("ringTint", RingLook.Tint.WHITE.key)
+    var ringTint: String
+        get() = p.getString("ringTint", null) ?: ThemePalettes.resolve(themeId).ringTint.key
+        set(v) { p.edit().putString("ringTint", v).apply() }
 
     /**
      * Luminosité de l'anneau pendant la veille : niveau 0 (éteint) à 5, ramené au niveau de l'anneau
@@ -184,7 +186,14 @@ class Prefs(context: Context) {
         set(v) { p.edit().putInt("ringStandbyLevel", v).apply() }
 
     /** Couleur de l'anneau pendant la veille quand le code couleur est coupé (clé de [RingLook.Tint]). */
-    var ringStandbyTint: String by stringPref("ringStandbyTint", RingLook.Tint.WHITE.key)
+    var ringStandbyTint: String
+        get() = p.getString("ringStandbyTint", null) ?: ThemePalettes.resolve(themeId).ringStandbyTint.key
+        set(v) { p.edit().putString("ringStandbyTint", v).apply() }
+
+    /** Opt back into theme tints, preserving brightness, status colours and saved custom mixes. */
+    fun resetRingThemeColours() {
+        p.edit().remove("ringTint").remove("ringStandbyTint").apply()
+    }
 
     /** Couleur personnalisée de l'anneau allumé : son mélange de rouge, de vert et de blanc ; null tant que rien n'est composé. */
     var ringCustom: Rgb?

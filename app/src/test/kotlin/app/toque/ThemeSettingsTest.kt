@@ -13,6 +13,7 @@ import app.toque.core.i18n.tr
 import app.toque.machine.MachineService
 import app.toque.ui.MainActivity
 import app.toque.ui.Ui
+import app.toque.ui.screens.KnobLightScreen
 import app.toque.ui.screens.SettingsScreen
 import org.junit.After
 import org.junit.Assert.*
@@ -124,6 +125,37 @@ class ThemeSettingsTest {
         val reset = activity
         click(settings.view, tr("Réinitialiser les couleurs"))
         assertSame(reset, activity)
+    }
+
+    @Test fun knobThemeResetUsesExistingScreenAndKeepsBrightness() {
+        start()
+        choose("christmas")
+        app.prefs.knobColours = false
+        app.prefs.ringTint = "pink"
+        app.prefs.ringStandbyTint = "green"
+        app.prefs.ringLevel = 2
+        app.prefs.ringStandbyLevel = 1
+        for (language in listOf("fr", "en", "es")) {
+            app.prefs.language = language
+            activity.applyLanguage()
+            layout()
+            activity.push(KnobLightScreen(activity))
+            layout()
+            click(activity.current!!.view, tr("Couleurs du thème"))
+            assertEquals("yellow", app.prefs.ringTint)
+            assertEquals("yellow", app.prefs.ringStandbyTint)
+            assertEquals(2, app.prefs.ringLevel)
+            assertEquals(1, app.prefs.ringStandbyLevel)
+            assertFalse(app.prefs.knobColours)
+            val bitmap = Bitmap.createBitmap(1024, 600, Bitmap.Config.ARGB_8888)
+            activity.window.decorView.draw(Canvas(bitmap))
+            val out = File("build/screenshots/theme-knob-$language.png")
+            out.parentFile!!.mkdirs()
+            out.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            bitmap.recycle()
+            activity.back()
+            layout()
+        }
     }
 
     @Test fun namesAndResetAreTranslatedWithoutChangingThemeIdentity() {
