@@ -331,9 +331,18 @@ class MainActivity : Activity() {
         recreate()
     }
 
-    /** Named selection is persisted before rebuilding; the selector is added in the next slice. */
+    /** Persist named selection before rebuilding and return to the current settings page. */
     fun applyTheme(id: String) {
         prefs.selectTheme(id)
+        Ui.applyPreferences(prefs)
+        reopenSettings = true
+        recreate()
+    }
+
+    /** Reset only screen colours; knob preferences remain owned by their own settings page. */
+    fun resetThemeColours() {
+        if (prefs.accentColor == 0) return
+        prefs.resetThemeColours()
         Ui.applyPreferences(prefs)
         reopenSettings = true
         recreate()

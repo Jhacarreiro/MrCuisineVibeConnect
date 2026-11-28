@@ -1,4 +1,6 @@
 {
+  "Réinitialiser les couleurs": "Reset colours",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Restores the theme colours without changing the knob light.",
   "_name": "English",
   "%d favoris": "%d favourites",
   "%d fois": "%d times",
@@ -320,8 +322,6 @@
   "Mixer quand même": "Blend anyway",
   "Mode : %s": "Mode: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "%s mode: the robot's motor is not driven.",
-  "Mode clair": "Light mode",
-  "Mode sombre": "Dark mode",
   "Modifier l'ingrédient": "Edit ingredient",
   "Modifier la recette": "Edit recipe",
   "Moins de personnes": "Fewer people",

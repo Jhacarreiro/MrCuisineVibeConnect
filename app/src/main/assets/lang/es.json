@@ -1,4 +1,6 @@
 {
+  "Réinitialiser les couleurs": "Restablecer colores",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Restablece los colores del tema sin cambiar la luz del mando.",
   "_name": "Español",
   "%d favoris": "%d favoritos",
   "%d fois": "%d veces",
@@ -324,8 +326,6 @@
   "Mixer quand même": "Triturar igualmente",
   "Mode : %s": "Modo: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Modo %s: el motor del robot no se controla.",
-  "Mode clair": "Modo claro",
-  "Mode sombre": "Modo oscuro",
   "Modifier l'ingrédient": "Editar el ingrediente",
   "Modifier la recette": "Editar la receta",
   "Moins de personnes": "Menos personas",

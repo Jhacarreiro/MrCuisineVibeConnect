@@ -1,4 +1,6 @@
 {
+  "Réinitialiser les couleurs": "Resetuj kolory",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Przywraca kolory motywu bez zmiany podświetlenia pokrętła.",
   "_name": "Polski",
   "%d favoris": "Ulubione: %d",
   "%d fois": "%d razy",
@@ -320,8 +322,6 @@
   "Mixer quand même": "Miksuj mimo to",
   "Mode : %s": "Tryb: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Tryb %s: silnik robota nie jest sterowany.",
-  "Mode clair": "Tryb jasny",
-  "Mode sombre": "Tryb ciemny",
   "Modifier l'ingrédient": "Edytuj składnik",
   "Modifier la recette": "Edytuj przepis",
   "Moins de personnes": "Mniej porcji",

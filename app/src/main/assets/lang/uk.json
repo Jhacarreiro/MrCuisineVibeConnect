@@ -1,4 +1,6 @@
 {
+  "Réinitialiser les couleurs": "Скинути кольори",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Відновлює кольори теми, не змінюючи підсвічування ручки.",
   "_name": "Українська",
   "%d favoris": "%d\nв обраному",
   "%d fois": "%d разів",
@@ -320,8 +322,6 @@
   "Mixer quand même": "Все одно збивати",
   "Mode : %s": "Режим: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Режим %s: мотор робота не керується.",
-  "Mode clair": "Світлий режим",
-  "Mode sombre": "Темний режим",
   "Modifier l'ingrédient": "Редагувати інгредієнт",
   "Modifier la recette": "Редагувати рецепт",
   "Moins de personnes": "Менше порцій",

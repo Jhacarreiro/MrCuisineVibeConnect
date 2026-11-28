@@ -1,4 +1,4 @@
-# Themes: palette foundation and preferences (steps 2–3)
+# Themes: palette foundation and preferences (steps 2–4)
 
 `Ui` owns the active `ThemePalette` and exposes the existing colour accessors.
 The static definitions live alongside it in `ui/ThemePalette.kt`; there is no
@@ -24,8 +24,8 @@ second preference store, hardware writer or companion protocol change.
   gradient/highlight with 2 reference pixels of native elevation. Flat Dark has
   no gradient variation or elevation. Only `Ui.card` opts into card effects;
   bespoke screen cards are not silently restyled. No geometry changes.
-- Selection controls remain step 4. Ring theme defaults and home-screen images
-  are not implemented by this slice.
+- Settings › Screen exposes the named themes and a screen-colour reset. Ring
+  theme defaults and home-screen images remain separate work.
 
 ## Colour audit
 
@@ -49,8 +49,8 @@ changed. New palettes have separate normal/muted text contrast checks.
   contrast and switching performance; this foundation does not claim it.
 
 Exact source-to-palette comparison was also used during extraction to check
-Original/Light base colours. The implementation intentionally does not expose
-new themes in Settings until preference migration is ready.
+Original/Light base colours. Named themes were exposed in Settings only after
+preference migration was implemented and tested.
 
 ### Step 2 verification
 
@@ -91,5 +91,41 @@ or real-device visual/performance acceptance. No app was installed on a robot.
 - `:app:assembleRelease`: Connect release build passed.
 - `:app:assembleRelease -PtoqueSmart=true`: Smart release build passed.
 
-Step 3 implementation is complete. Next: step 4, the translated named-theme
-selector and screen-colour reset control. Hardware acceptance remains pending.
+Step 3 implementation is complete. Hardware acceptance remains pending.
+
+## Step 4: named-theme selector and reset control
+
+- Settings › Screen now offers Original, Light, Flat Dark and Christmas through
+  the existing dropdown. Labels follow the interface language; saved values remain
+  stable IDs. French, English and Spanish are supported, along with the other
+  bundled languages.
+- Selecting a different theme applies its default screen accent and rebuilds the
+  interface, returning to the same settings page. Reselecting the current theme
+  keeps its accent override and does not rebuild.
+- “Reset colours” clears only the screen accent override. The accompanying text
+  explicitly says knob lighting is unchanged. Resetting an already-default accent
+  is a no-op. Colour swatches, the colour wheel and standby controls remain available.
+- Intentional behaviour change: the local Light/Original selector now follows the
+  named-theme reset rule from step 3. Legacy phone transitions still preserve custom
+  accents for compatibility.
+- `ThemeSettingsTest` exercises the actual dropdown, selection through all four
+  themes, activity recreation, same-theme selection, reset ownership and FR/EN/ES
+  language changes. Native 1024×600 renders are generated for visual review.
+
+Next: step 5, theme defaults for knob lighting. Real-device visual, restart and
+performance acceptance remains pending.
+
+### Step 4 verification
+
+- `:core:test`: 573 tests, 571 passed, 2 skipped (opt-in benchmark and SDK twin).
+  The translation check initially caught the removed selector's unused labels;
+  those entries were removed from all six language files and the clean rerun passed.
+- Focused Android suite: all 22 tests passed across `ThemeCatalogTest`,
+  `ThemePaletteTest`, `ThemePreferencesTest`, `PhoneSetsAppearanceTest` and
+  `ThemeSettingsTest`. The three UI tests also passed on the final Smart configuration.
+- Connect and Smart release builds passed.
+- French, English and Spanish settings renders reviewed at 1024×600: new controls
+  and explanations fit without clipping, with standby settings still visible.
+
+Step 4 implementation is complete. No robot installation or hardware validation
+was performed.

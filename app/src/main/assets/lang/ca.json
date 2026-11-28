@@ -1,4 +1,6 @@
 {
+  "Réinitialiser les couleurs": "Restableix els colors",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Restableix els colors del tema sense canviar la llum del comandament.",
   "_name": "Català",
   "%d favoris": "%d preferits",
   "%d fois": "%d vegades",
@@ -324,8 +326,6 @@
   "Mixer quand même": "Tritura igualment",
   "Mode : %s": "Mode: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Mode %s: el motor del robot no es controla.",
-  "Mode clair": "Mode clar",
-  "Mode sombre": "Mode fosc",
   "Modifier l'ingrédient": "Edita l'ingredient",
   "Modifier la recette": "Edita la recepta",
   "Moins de personnes": "Menys persones",
