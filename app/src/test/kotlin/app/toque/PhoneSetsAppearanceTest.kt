@@ -177,6 +177,40 @@ class PhoneSetsAppearanceTest {
         waitFor("couleur vue du téléphone") { offMain { phone.state() }.robot.accent == hex }
     }
 
+    @Test fun accentOnlyPhoneChangesKeepNamedThemeAcrossRecreation() {
+        val phone = start()
+        val prefs = app().prefs
+        prefs.selectTheme("christmas")
+        Ui.applyPreferences(prefs)
+        assertTrue(offMain { phone.setAppearance("#4FC3F7", null) }.ok)
+        idle(3)
+        assertEquals("christmas", prefs.themeId)
+        assertEquals("christmas", Ui.theme.id)
+        assertEquals(0xFF4FC3F7.toInt(), Ui.ACCENT)
+        assertTrue(activity.current is HomeScreen)
+        // The unchanged legacy wire contract reports named dark palettes as dark.
+        waitFor("named palette appearance") { offMain { phone.state() }.robot.accent == "#4FC3F7" }
+        assertEquals("dark", offMain { phone.state() }.robot.theme)
+        assertTrue(offMain { phone.setAppearance(null, "light") }.ok)
+        idle(3)
+        assertEquals("light", prefs.themeId)
+        assertEquals(0xFF4FC3F7.toInt(), Ui.ACCENT)
+    }
+
+    @Test fun phoneChangesWithoutActivityRestoreTheNamedPalette() {
+        val phone = start()
+        val prefs = app().prefs
+        prefs.selectTheme("christmas")
+        Ui.applyPreferences(prefs)
+        activityController!!.pause().stop().destroy()
+        activityController = null
+        assertTrue(offMain { phone.setAppearance("#4FC3F7", null) }.ok)
+        idle(3)
+        assertEquals("christmas", prefs.themeId)
+        assertEquals("christmas", Ui.theme.id)
+        assertEquals(0xFF4FC3F7.toInt(), Ui.ACCENT)
+    }
+
     @Test fun aBusyRobotRefusesAndKeepsWhatItShows() {
         val phone = start()
         val app = app()

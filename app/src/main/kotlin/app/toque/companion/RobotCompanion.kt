@@ -98,8 +98,7 @@ class RobotCompanion(private val app: ToqueApp) {
         val r = if (a != null && !a.isFinishing) a.appearanceFromPhone(accent, light) else {
             if (light != null) app.prefs.lightTheme = light
             if (accent != null) app.prefs.accentColor = accent
-            Ui.setTheme(app.prefs.lightTheme)
-            Ui.setAccent(if (app.prefs.accentColor != 0) app.prefs.accentColor else Ui.ACCENTS[0])
+            Ui.applyPreferences(app.prefs)
             refreshRobot()
             CommandResult.OK
         }

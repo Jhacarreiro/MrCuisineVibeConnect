@@ -22,6 +22,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import app.toque.Prefs
 import app.toque.core.i18n.tr
 import app.toque.core.look.ColourWheel
 
@@ -127,6 +128,12 @@ object Ui {
         // New dark palettes may have lighter gradients: fall back to readable foreground ink.
         val backs = intArrayOf(BG, SURFACE, SURFACE2, SURFACE3, dimBack) + theme.bgGradient + theme.surfaceGradient
         return if (backs.all { ColourWheel.contrast(color, it) >= 4.5 }) color else TEXT
+    }
+
+    /** One restoration path for startup, local settings and phone changes. No preference writes except migration. */
+    fun applyPreferences(prefs: Prefs) {
+        setTheme(prefs.themeId)
+        setAccent(prefs.accentColor)
     }
 
     /** Compatibility path: existing light/dark callers keep their selected accent. */
