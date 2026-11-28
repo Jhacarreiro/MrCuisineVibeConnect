@@ -75,7 +75,7 @@ class HomeScreen(a: MainActivity) : Screen(a) {
         left.addView(date, Ui.lp(t = 2))
 
         // Rappel tant que le bouton rotatif n'est ni réglé ni vu en marche.
-        knobChip = Ui.chip(c, tr("Bouton rotatif à régler"), Icon.Kind.WARNING, Ui.WARN, 0x33FFC14D, 18f)
+        knobChip = Ui.chip(c, tr("Bouton rotatif à régler"), Icon.Kind.WARNING, Ui.WARN, Ui.WARN_DIM, 18f)
         knobChip.isClickable = true
         knobChip.setOnClickListener { a.push(KnobSetupScreen(a)) }
         left.addView(knobChip, Ui.lp(Ui.WRAP, Ui.WRAP, t = 12))

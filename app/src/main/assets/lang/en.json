@@ -1038,5 +1038,9 @@
   "Rendre les commandes": "Give controls back",
   "Ce téléphone est en lecture seule : les commandes se font sur le robot": "This phone is read-only: controls are on the robot",
   "Programmes affichés sur l'écran Programmes :": "Programs shown on the Programs screen:",
-  "Gardez au moins un programme affiché": "Keep at least one program shown"
+  "Gardez au moins un programme affiché": "Keep at least one program shown",
+  "Toque original": "Toque Original",
+  "Clair": "Light",
+  "Sombre uni": "Flat Dark",
+  "Noël": "Christmas"
 }
