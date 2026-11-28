@@ -144,6 +144,19 @@ class Prefs(context: Context) {
             ?: if (p.getBoolean("standbyKnobLight", true)) "dim" else "normal"
         set(v) { p.edit().putString("standbyKnob", v).apply() }
 
+    /**
+     * Extinction totale (#74, Connect relié à sa base) : en veille au repos, la base coupe ses relais et le
+     * rétroéclairage s'éteint.
+     */
+    var deepSleep: Boolean by boolPref("deepSleep", false)
+    /**
+     * Extinction totale en cours : le rétroéclairage est à 0 et la base en veille. Encore vrai au démarrage de
+     * Toque (mise à jour, plantage pendant la veille) : on les rallume. Écrit tout de suite, hors du fil de l'interface.
+     */
+    var deepSleepActive: Boolean by boolPref("deepSleepActive", false, sync = true)
+    /** Luminosité du rétroéclairage avant l'extinction totale (0 : pas encore lue). */
+    var backlightLevel: Int by intPref("backlightLevel", 0)
+
     /** Code couleur sur l'anneau de la molette (problème, pause, à vous, en cours). */
     var knobColours: Boolean by boolPref("knobColours", true)
     /** Luminosité de l'anneau allumé : niveau 1 à 5 ; 0 tant que rien n'a été choisi (le blanc propre au robot). */

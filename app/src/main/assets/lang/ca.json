@@ -1062,5 +1062,8 @@
   "Cette action demande l'accès root (Magisk).": "Aquesta acció necessita accés root (Magisk).",
   "Ce clavier ne peut pas être choisi d'ici.": "Aquest teclat no es pot triar des d'aquí.",
   "Le clavier n'a pas pu être changé : %s": "No s'ha pogut canviar el teclat: %s",
-  "Cet écran ne s'ouvre pas depuis Toque.": "Aquesta pantalla no s'obre des de Toque."
+  "Cet écran ne s'ouvre pas depuis Toque.": "Aquesta pantalla no s'obre des de Toque.",
+  "Extinction totale": "Repòs profund",
+  "En veille, la base moteur coupe son alimentation et l'écran s'éteint complètement. Un appui sur l'écran ou la molette réveille tout ; rien ne peut démarrer avant, pas même depuis un téléphone.": "En repòs, la base del motor talla la seva alimentació i la pantalla s'apaga del tot. Un toc a la pantalla o al comandament ho desperta tot; abans no es pot engegar res, ni tan sols des d'un telèfon.",
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Base en repòs: toca la pantalla del robot per despertar-la"
 }

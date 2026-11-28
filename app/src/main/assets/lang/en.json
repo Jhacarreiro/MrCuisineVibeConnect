@@ -1062,5 +1062,8 @@
   "Cette action demande l'accès root (Magisk).": "This action needs root access (Magisk).",
   "Ce clavier ne peut pas être choisi d'ici.": "This keyboard cannot be chosen from here.",
   "Le clavier n'a pas pu être changé : %s": "The keyboard could not be changed: %s",
-  "Cet écran ne s'ouvre pas depuis Toque.": "This screen cannot be opened from Toque."
+  "Cet écran ne s'ouvre pas depuis Toque.": "This screen cannot be opened from Toque.",
+  "Extinction totale": "Deep sleep",
+  "En veille, la base moteur coupe son alimentation et l'écran s'éteint complètement. Un appui sur l'écran ou la molette réveille tout ; rien ne peut démarrer avant, pas même depuis un téléphone.": "In standby, the motor base cuts its power and the screen goes fully off. A touch on the screen or the knob wakes everything; nothing can start before, not even from a phone.",
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Base in standby: touch the robot's screen to wake it"
 }

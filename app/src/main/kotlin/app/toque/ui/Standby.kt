@@ -10,7 +10,11 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.toque.core.i18n.tr
+import app.toque.Prefs
 import app.toque.core.machine.JobState
+import app.toque.core.machine.RootShell
+import app.toque.core.ring.Rgb
+import app.toque.core.robot.RobotProfiles
 import app.toque.core.machine.Snapshot
 import kotlin.random.Random
 
@@ -41,6 +45,10 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
     private var hot: TextView? = null
     private var running = false
     private var wokeMs = 0L
+    /** Cette veille est une extinction totale (base en veille, rétroéclairage à 0). */
+    private var wasDeepSleep = false
+    /** Les écritures du rétroéclairage, dans l'ordre : extinction et rallumage ne se croisent jamais. */
+    private val backlightExec = java.util.concurrent.Executors.newSingleThreadExecutor()
 
     val asleep: Boolean get() = view != null
 
@@ -80,6 +88,11 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
     fun start() {
         if (running) return
         running = true
+        // Toque redémarré pendant une extinction totale (mise à jour, plantage) : écran et base se rallument.
+        if (a.prefs.deepSleepActive && !asleep) {
+            a.machine.setStandby(false)
+            backlightOn()
+        }
         lastInputMs = SystemClock.uptimeMillis()
         main.postDelayed(check, 10_000)
     }
@@ -124,6 +137,12 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
         val job = if (s.jobActive) "${s.jobKind}|${s.jobLabel}|${s.jobState}" else ""
         val jobMoved = lastJob != null && lastJob != job
         lastJob = job
+        // Extinction totale : la base est coupée, le couvercle et la balance ne réveillent pas. Un programme
+        // (la base refuse d'en lancer un tant qu'elle dort, mais par sécurité) réveille tout.
+        if (asleep && wasDeepSleep) {
+            if (s.busy || jobMoved) poke()
+            return
+        }
         if ((s.busy && !quiet(s)) || weightMoved || lidMoved || jobMoved) poke()
         else if (asleep) refresh()
     }
@@ -167,6 +186,17 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
         val v = FrameLayout(a)
         v.setBackgroundColor(0xFF000000.toInt())
         v.isClickable = true
+        root.addView(v, Ui.flp())
+        view = v
+        dimmed = false
+        // Extinction totale (#74) : seulement au repos, sur un Connect relié à sa vraie base.
+        wasDeepSleep = deepSleepAllowed() && !a.snapshot.busy
+        if (wasDeepSleep) {
+            a.machine.setStandby(true)
+            backlightOff()
+            KnobLight.start(Rgb(0, 0, 0))
+            return
+        }
         val b = Ui.vertical(a, Gravity.CENTER_HORIZONTAL)
         // Pendant un programme, au-dessus de son décompte : l'étape (« Étape 3 · Velouté ») ou le nom du programme.
         val st = Ui.ellipsize(Ui.text(a, "", 26f, 0xFF8A9099.toInt(), Ui.MEDIUM), 2).apply { gravity = Gravity.CENTER }
@@ -182,8 +212,6 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
             leftMargin = Ui.u(60)
             rightMargin = Ui.u(60)
         })
-        root.addView(v, Ui.flp())
-        view = v
         box = b
         step = st
         clock = t
@@ -191,7 +219,6 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
         refresh()
         v.alpha = 0f
         v.animate().alpha(1f).setDuration(800).start()
-        dimmed = false
         brightness(0.02f)
         // Anneau de la molette : ce qui est réglé pour la veille (rien si c'est la même chose qu'allumé).
         a.prefs.ring.standby?.let { KnobLight.start(it) }
@@ -210,9 +237,39 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
         step = null
         clock = null
         hot = null
+        if (wasDeepSleep) {
+            wasDeepSleep = false
+            a.machine.setStandby(false)
+            backlightOn()
+        }
         brightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
         KnobLight.stop()
         if (running) onWake?.invoke()
+    }
+
+    /** Extinction totale permise : réglée, sur un Connect (la base sait se mettre en veille) relié à sa vraie base. */
+    private fun deepSleepAllowed(): Boolean =
+        a.prefs.deepSleep && RobotProfiles.active === RobotProfiles.MC_CONNECT && a.prefs.mode == Prefs.Mode.HARDWARE
+
+    private fun backlightOff() {
+        backlightExec.execute {
+            val f = java.io.File(BACKLIGHT)
+            if (!f.exists()) return@execute
+            val prev = runCatching { f.readText().trim().toIntOrNull() }.getOrNull()
+                ?: RootShell.run("cat $BACKLIGHT", 2_000).out.trim().toIntOrNull()
+            if (prev != null && prev > 0) a.prefs.backlightLevel = prev
+            // Noté avant d'éteindre : un Toque qui redémarre saura qu'il faut rallumer.
+            a.prefs.deepSleepActive = true
+            RootShell.run("echo 0 > $BACKLIGHT", 5_000)
+        }
+    }
+
+    private fun backlightOn() {
+        val level = a.prefs.backlightLevel.takeIf { it > 0 } ?: DEFAULT_BACKLIGHT
+        backlightExec.execute {
+            if (java.io.File(BACKLIGHT).exists()) RootShell.run("echo $level > $BACKLIGHT", 5_000)
+            a.prefs.deepSleepActive = false
+        }
     }
 
     private fun refresh() {
@@ -253,6 +310,11 @@ class Standby(private val a: MainActivity, private val root: FrameLayout) {
     }
 
     companion object {
+        /** Rétroéclairage de l'écran du Connect (Android 6). */
+        private const val BACKLIGHT = "/sys/class/leds/lcd-backlight/brightness"
+        /** Luminosité remise quand celle d'avant n'a pas pu être lue. */
+        private const val DEFAULT_BACKLIGHT = 200
+
         /** Au repos, minutes sans geste avant l'écran noir avec l'heure ; 0 : jamais. */
         val REST_AFTER = listOf(0, 2, 5, 10, 15, 30)
         /** Pendant un programme, minutes sans geste avant de baisser la luminosité ; 0 : jamais. */

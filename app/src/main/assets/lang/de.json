@@ -1062,5 +1062,8 @@
   "Cette action demande l'accès root (Magisk).": "Diese Aktion braucht Root-Zugriff (Magisk).",
   "Ce clavier ne peut pas être choisi d'ici.": "Diese Tastatur lässt sich hier nicht auswählen.",
   "Le clavier n'a pas pu être changé : %s": "Die Tastatur konnte nicht gewechselt werden: %s",
-  "Cet écran ne s'ouvre pas depuis Toque.": "Dieser Bildschirm lässt sich nicht aus Toque öffnen."
+  "Cet écran ne s'ouvre pas depuis Toque.": "Dieser Bildschirm lässt sich nicht aus Toque öffnen.",
+  "Extinction totale": "Tiefschlaf",
+  "En veille, la base moteur coupe son alimentation et l'écran s'éteint complètement. Un appui sur l'écran ou la molette réveille tout ; rien ne peut démarrer avant, pas même depuis un téléphone.": "Im Standby schaltet der Motorsockel seine Stromversorgung ab und der Bildschirm geht ganz aus. Eine Berührung des Bildschirms oder des Drehknopfs weckt alles auf; vorher kann nichts starten, auch nicht vom Telefon aus.",
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Sockel im Standby: Berühren Sie den Bildschirm des Roboters, um ihn zu wecken"
 }

@@ -1062,5 +1062,8 @@
   "Cette action demande l'accès root (Magisk).": "Ta czynność wymaga dostępu root (Magisk).",
   "Ce clavier ne peut pas être choisi d'ici.": "Tej klawiatury nie można wybrać z tego miejsca.",
   "Le clavier n'a pas pu être changé : %s": "Nie udało się zmienić klawiatury: %s",
-  "Cet écran ne s'ouvre pas depuis Toque.": "Tego ekranu nie można otworzyć z Toque."
+  "Cet écran ne s'ouvre pas depuis Toque.": "Tego ekranu nie można otworzyć z Toque.",
+  "Extinction totale": "Głęboki sen",
+  "En veille, la base moteur coupe son alimentation et l'écran s'éteint complètement. Un appui sur l'écran ou la molette réveille tout ; rien ne peut démarrer avant, pas même depuis un téléphone.": "W trybie uśpienia podstawa silnika odcina zasilanie, a ekran całkowicie gaśnie. Dotknięcie ekranu lub pokrętła budzi wszystko; wcześniej nic nie może się uruchomić, nawet z telefonu.",
+  "Base en veille : touchez l'écran du robot pour la réveiller": "Podstawa uśpiona: dotknij ekranu robota, aby ją obudzić"
 }
