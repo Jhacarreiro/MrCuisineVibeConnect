@@ -1,8 +1,7 @@
 # Named themes implementation plan
 
 Repository progress tracker, maintained with each implementation commit. This
-records the work agreed in the conversation; it does not replace the unavailable
-original `Toque_Themes_Implementation_Plan.md` attachment.
+records implementation scope, verification and outstanding acceptance checks.
 
 ## Principles
 
@@ -26,7 +25,8 @@ changes, preserve supported workflows, and verify each slice before moving on.
   modes, accent changes, mode transitions and rejected requests over real local HTTP.
 - [ ] Step 7 — Complete device acceptance: Android 6/Connect and Smart appearance,
   shadow clipping, responsiveness, process restart/reboot, ring colours and standby.
-- [ ] Step 8 — Prepare the upstream contribution after acceptance and scope review.
+- [x] Step 8 — Prepare the upstream contribution and review its scope. Submit as
+  a draft while step 7 physical-device acceptance remains pending.
 
 ## Completed evidence
 
@@ -80,7 +80,7 @@ was changed. Tests use the existing companion client over local HTTP and simulat
 robot hardware, not a released phone APK paired with a physical robot.
 
 Next: step 7, device acceptance. Include a real paired phone in the visual,
-restart/reboot and ring checks before preparing the upstream contribution.
+restart/reboot and ring checks before marking the upstream contribution ready.
 
 ## Additional theme — Soft Classic
 
@@ -123,3 +123,20 @@ translations, gold default accent and yellow decorative ring defaults.
 Home-screen image backgrounds remain a separate discussion with the creator.
 No robot installation, real LED colour calibration, reboot validation or physical
 performance measurement has been performed by these implementation steps.
+
+## Upstream contribution
+
+Prepared against upstream `main` at `6fc6227`. Translation merge conflicts were
+resolved by retaining upstream additions, adding theme keys and preserving the
+removal of obsolete light/dark labels (caught by the translation audit). Upstream
+keyboard, standby/deep-sleep, companion and recipe changes are preserved.
+The PR contains the five built-in themes, preference migration, localized selector,
+separate screen/ring resets, compatibility tests and documentation. Background
+images and Christmas Light remain proposals outside this contribution.
+
+Physical robot and released phone acceptance remain pending; submit as a draft.
+
+Post-merge verification: 579 core tests passed, 2 optional tests skipped; 49
+focused Android tests passed (theme, companion appearance, keyboard and standby).
+Connect and Smart release builds passed; native Christmas home and Soft Classic settings
+renders were rechecked after integration.
