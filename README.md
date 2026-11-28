@@ -219,7 +219,7 @@ distributions not tested yet.
   time, and the bowl temperature when it is hot. The gesture that wakes the screen does nothing else.
   During a long program (a yogurt lasts 8 h), the screen can dim, then go black with the step and
   its time left; both are off by default, and a pause, the end, an alert, the lid or the scale light
-  it again. On the Connect, **deep sleep** also cuts the motor base's power and the backlight while
+  it again. On the Connect, **deep sleep** (*Settings › Screen*) also cuts the motor base's power and the backlight while
   nothing runs; nothing can start until the robot's screen is touched, not even from a phone. During standby, the knob ring keeps its light, dims it (five
   levels, never brighter than when on) or turns off. Its brightness when on can be set too, and, with
   the colour code switched off, its colour when on and during standby, among those its red, green and

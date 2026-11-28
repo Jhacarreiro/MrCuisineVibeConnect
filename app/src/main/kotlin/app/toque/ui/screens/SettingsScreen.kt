@@ -22,6 +22,7 @@ import app.toque.core.i18n.I18n
 import app.toque.core.i18n.tr
 import app.toque.core.machine.RootShell
 import app.toque.core.machine.Snapshot
+import app.toque.core.robot.RobotProfiles
 import app.toque.core.time.ZoneLookup
 import app.toque.core.update.Release
 import app.toque.keyboard.KeyboardJob
@@ -280,6 +281,14 @@ class SettingsScreen(a: MainActivity, private val startOn: Family? = null) : Scr
         standbyText = hint("")
         p.addView(standbyText, Ui.lp(b = 8))
         refreshStandby()
+        // Extinction totale (#74) : la base du Connect sait couper ses relais, pas celle du Smart. Ici plutôt que sur
+        // l'écran Veille de l'écran, qui tient en entier sur l'écran du robot.
+        if (RobotProfiles.active === RobotProfiles.MC_CONNECT) {
+            line(p)
+            p.addView(toggle(tr("Extinction totale"), a.prefs.deepSleep) { a.prefs.deepSleep = it }, Ui.lp(t = 8))
+            p.addView(hint(tr("Au repos, la mise en veille éteint aussi la base moteur et tout l'écran. Un appui sur l'écran ou la molette réveille tout ; rien ne peut démarrer avant, pas même depuis un téléphone.")),
+                Ui.lp(t = 4, b = 8))
+        }
     }
 
     /**

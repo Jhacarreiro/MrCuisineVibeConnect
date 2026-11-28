@@ -6,7 +6,6 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.toque.core.i18n.tr
-import app.toque.core.robot.RobotProfiles
 import app.toque.ui.MainActivity
 import app.toque.ui.Screen
 import app.toque.ui.Standby
@@ -52,13 +51,6 @@ class StandbyScreen(a: MainActivity) : Screen(a) {
             p.standbyMinutes = it
             render()
         }))
-        // Extinction totale (#74) : la base du Connect sait couper ses relais ; pas celle du Smart.
-        if (RobotProfiles.active === RobotProfiles.MC_CONNECT) {
-            rest.addView(Ui.divider(c))
-            rest.addView(Ui.switchRow(c, tr("Extinction totale"), p.deepSleep) { p.deepSleep = it }, Ui.lp(t = 6))
-            rest.addView(Ui.text(c, Ui.guillemets(tr("En veille, la base moteur coupe son alimentation et l'écran s'éteint complètement. Un appui sur l'écran ou la molette réveille tout ; rien ne peut démarrer avant, pas même depuis un téléphone.")),
-                16f, Ui.TEXT2).apply { setLineSpacing(0f, 1.15f) }, Ui.lp(t = 2, b = 8))
-        }
         col.addView(rest)
 
         val job = block(tr("Pendant un programme"))

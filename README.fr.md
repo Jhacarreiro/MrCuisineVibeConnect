@@ -230,7 +230,7 @@ distributions pas encore essayées.
   rien d'autre. Pendant un long programme (un yaourt dure 8 h), l'écran peut baisser sa luminosité,
   puis passer au noir avec l'étape et le temps restant ; les deux sont coupés par défaut, et une
   pause, la fin, une alerte, le couvercle ou la balance le rallument. Sur le Connect, l'**extinction
-  totale** coupe aussi l'alimentation de la base moteur et le rétroéclairage quand rien ne tourne ;
+  totale** (*Réglages › Écran*) coupe aussi l'alimentation de la base moteur et le rétroéclairage quand rien ne tourne ;
   rien ne peut démarrer avant qu'on touche l'écran du robot, pas même depuis un téléphone. Pendant la veille, l'anneau de la molette
   garde sa lumière, la baisse (cinq niveaux, jamais plus forte qu'allumé) ou s'éteint. Sa luminosité
   allumé se règle aussi, et, si le code couleur est coupé, sa couleur allumé et en veille, parmi

@@ -295,6 +295,13 @@ class StandbyDuringProgramTest {
         click("Écran")
         // Sous le lien, ce qui est réglé : une situation par ligne.
         assertEquals(1, seen("Au repos : après 10 min\nPendant un programme : jamais", settings.view).size)
+        // L'extinction totale (#74, la base du Connect) se règle sur cette page, sous le lien : l'écran Veille de
+        // l'écran garde sa taille et tient en entier.
+        assertFalse(app.prefs.deepSleep)
+        click("Extinction totale", settings.view)
+        assertTrue(app.prefs.deepSleep)
+        click("Extinction totale", settings.view)
+        assertFalse(app.prefs.deepSleep)
         click("Veille de l'écran")
         val page = activity.current as StandbyScreen
         assertEquals("Veille de l'écran", page.title)
