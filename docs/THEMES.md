@@ -20,10 +20,10 @@ second preference store, hardware writer or companion protocol change.
 - Display names are translated at read time using French source keys and the
   existing `tr` system. English and Spanish are covered, as are the other bundled
   languages. IDs never depend on the current language.
-- Christmas uses a vertical green background gradient and an optional card
-  gradient/highlight with 2 reference pixels of native elevation. Flat Dark has
-  no gradient variation or elevation. Only `Ui.card` opts into card effects;
-  bespoke screen cards are not silently restyled. No geometry changes.
+- Christmas uses an evergreen background with cranberry-red surface gradients,
+  gold bevels and raised controls with 4 reference pixels of native elevation.
+  Home icons use readable gold accent ink. Flat Dark has no gradient variation
+  or elevation. These styling changes preserve control geometry.
 - Settings › Screen exposes named themes and a screen-colour reset. Decorative
   ring defaults are described in step 5; home-screen images remain separate work.
 
@@ -186,7 +186,7 @@ soft grey-white surfaces, charcoal text and amber accents. Its translated name i
 Classique doux / Soft Classic / Clásico suave (FR/EN/ES). It reports `light` to
 legacy phones and retains white decorative ring defaults.
 
-Only this theme enables `raisedControls`. Home tiles use grey line icons without
+Soft Classic and Christmas enable `raisedControls`. Soft Classic home tiles use grey line icons without
 accent discs; the search field has a recessed edge. Manual value cards, the
 measured-temperature panel, standard surface cards and secondary buttons use
 moulded edges. `Ui.reliefSurface` builds native gradient layers with a handful of
@@ -195,7 +195,7 @@ created when views are built/refreshed, with no bitmap blur or per-frame allocat
 Visual insets do not change padding, hit targets, control order or navigation.
 Selected manual cards retain an amber outline; text uses contrast-adjusted ink.
 
-The four previous themes keep their rendering branches. No cooking or safety
+Original, Light and Flat Dark keep their rendering branches. No cooking or safety
 logic, preference schema, ring settings or companion wire fields are changed.
 The reference's circular manual dials are not part of this style-only addition.
 Device-level shadow appearance and performance remain part of step 7 acceptance.
@@ -204,3 +204,10 @@ Verification: 36 focused Android tests passed, including theme selection, contra
 unchanged padding and companion mode echoes. Core: 571 passed, 2 optional tests
 skipped. Native home/manual/settings renders reviewed in FR/EN/ES at 1024 × 600.
 Connect and Smart release builds passed. Physical-device acceptance remains pending.
+
+Christmas refinement: cranberry gradients and gold bevels replace the former
+green-on-green cards. The shared relief renderer uses black shadows on dark themes;
+Soft Classic retains its light shadow treatment. Home icons use the resolved accent
+ink so user overrides remain supported. Verified with 37 focused Android tests,
+571 passing core tests (2 optional skips), and EN/ES/FR native renders.
+Both Connect and Smart release builds passed; physical robot review is pending.

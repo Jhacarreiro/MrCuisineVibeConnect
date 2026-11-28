@@ -253,7 +253,7 @@ class HomeScreen(a: MainActivity) : Screen(a) {
         // Pastille un peu plus grande : sur l'écran 7" du robot, les traits fins paraissaient flous.
         if (!Ui.theme.raisedControls) badge.background = Ui.round(Ui.ACCENT, 48f)
         val iconSize = if (Ui.theme.raisedControls) 68 else 52
-        badge.addView(Icon(c, icon, if (Ui.theme.raisedControls) Ui.TEXT2 else Ui.ON_ACCENT),
+        badge.addView(Icon(c, icon, if (Ui.theme.raisedControls) { if (Ui.light) Ui.TEXT2 else Ui.ACCENT_INK } else Ui.ON_ACCENT),
             Ui.flp(Ui.u(iconSize), Ui.u(iconSize), Gravity.CENTER))
         t.addView(badge, LinearLayout.LayoutParams(Ui.u(92), Ui.u(92)))
         val text = Ui.vertical(c, Gravity.CENTER_HORIZONTAL or Gravity.TOP)

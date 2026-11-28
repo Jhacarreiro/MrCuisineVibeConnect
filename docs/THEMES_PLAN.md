@@ -103,6 +103,21 @@ The existing manual layout is retained. The reference's three circular dials
 would require a separate interaction/layout redesign. No image backgrounds,
 bitmap blur or continuously animated shadows are introduced.
 
+## Christmas visual refinement
+
+The initial green surfaces and limited card elevation looked too flat and lacked
+red. This revision intentionally changes Christmas styling, retaining its ID,
+translations, gold default accent and yellow decorative ring defaults.
+
+- [x] Cranberry-red surfaces over an evergreen background; cream text and gold icons.
+- [x] Raised home tiles, manual cards and secondary buttons with gold bevels and
+  layered shadows; recessed search field. Reuse the existing native relief renderer.
+- [x] Preserve cooking logic, navigation, touch geometry and custom accent preferences.
+- [x] Contrast and regression tests: 37 focused Android tests passed; core: 571
+  passed, 2 optional tests skipped. Native renders checked in EN/ES/FR.
+- [x] Connect and Smart release builds passed.
+- [ ] Review readability and shadow performance on a physical robot (step 7).
+
 ## Deferred and pending
 
 Home-screen image backgrounds remain a separate discussion with the creator.

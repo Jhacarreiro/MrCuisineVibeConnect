@@ -105,8 +105,8 @@ class ThemePaletteTest {
         assertEquals(original.paddingLeft, festive.paddingLeft)
         assertEquals(original.paddingTop, festive.paddingTop)
         assertEquals(0f, original.elevation, 0.001f)
-        assertEquals(Ui.uf(2f), festive.elevation, 0.001f)
-        assertTrue(festive.background is GradientDrawable)
+        assertEquals(Ui.uf(4f), festive.elevation, 0.001f)
+        assertTrue(festive.background is android.graphics.drawable.LayerDrawable)
         Ui.setTheme("flat-dark")
         assertEquals(0f, Ui.card(context).elevation, 0.001f)
     }

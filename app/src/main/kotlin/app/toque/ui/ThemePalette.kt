@@ -112,14 +112,15 @@ internal object ThemePalettes {
     )
     val christmas = original.copy(
         id = "christmas", nameKey = trKey("Noël"),
-        bg = 0xFF091B16.toInt(), surface = 0xFF10271F.toInt(),
-        surface2 = 0xFF163027.toInt(), surface3 = 0xFF1C382E.toInt(),
-        stroke = 0xFF416352.toInt(), text = 0xFFFFF8EB.toInt(),
-        text2 = 0xFFCAD8CB.toInt(), text3 = 0xFFB1C6B8.toInt(),
+        bg = 0xFF091B16.toInt(), surface = 0xFF401820.toInt(),
+        surface2 = 0xFF4C2029.toInt(), surface3 = 0xFF552530.toInt(),
+        stroke = 0xFF986D3D.toInt(), text = 0xFFFFF8EB.toInt(),
+        text2 = 0xFFF0DDC5.toInt(), text3 = 0xFFDEC8AF.toInt(),
         bgGradient = listOf(0xFF15352A.toInt(), 0xFF0E251D.toInt(), 0xFF091B16.toInt()),
         backgroundDirection = ThemePalette.Direction.VERTICAL,
-        surfaceGradient = listOf(0xFF173126.toInt(), 0xFF10271F.toInt()),
-        cardElevation = 2f, cardHighlight = 0x335ED6A3,
+        // Cranberry controls sit above the evergreen background, with warm gold bevels.
+        surfaceGradient = listOf(0xFF622632.toInt(), 0xFF35131B.toInt()),
+        cardElevation = 4f, cardHighlight = 0xFFD6A859.toInt(), raisedControls = true,
         ringTint = RingLook.Tint.YELLOW, ringStandbyTint = RingLook.Tint.YELLOW,
         accent = 0xFFFFB547.toInt(), onAccent = 0xFF1E1508.toInt(),
     )

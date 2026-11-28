@@ -188,7 +188,9 @@ object Ui {
     fun reliefSurface(radius: Float, inset: Boolean = false, selected: Boolean = false): Drawable {
         val layers = mutableListOf<Drawable>()
         if (!inset) repeat(5) { step ->
-            layers += round((STROKE and 0x00FFFFFF) or ((8 + step * 4) shl 24), radius - step / 2f)
+            val shadow = if (light) (STROKE and 0x00FFFFFF) or ((8 + step * 4) shl 24)
+                else (20 + step * 8) shl 24
+            layers += round(shadow, radius - step / 2f)
         }
         val edgeIndex = layers.size
         val edge = GradientDrawable(GradientDrawable.Orientation.TL_BR,

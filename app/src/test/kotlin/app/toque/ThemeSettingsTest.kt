@@ -160,9 +160,14 @@ class ThemeSettingsTest {
         }
     }
 
-    @Test fun softClassicRendersHomeManualAndSettingsInThreeLanguages() {
+    @Test fun softClassicRendersHomeManualAndSettingsInThreeLanguages() = renderThemeScreens("soft-classic")
+
+    @Test fun christmasRendersHomeManualAndSettingsInThreeLanguages() = renderThemeScreens("christmas")
+
+    // Exercise the same navigation and localized screens for both raised themes.
+    private fun renderThemeScreens(themeId: String) {
         start()
-        choose("soft-classic")
+        choose(themeId)
         val deadline = System.currentTimeMillis() + 10000
         while (!app.machine.snapshot.ready && System.currentTimeMillis() < deadline) {
             idle()
@@ -173,7 +178,7 @@ class ThemeSettingsTest {
             layout()
             val bitmap = Bitmap.createBitmap(1024, 600, Bitmap.Config.ARGB_8888)
             activity.window.decorView.draw(Canvas(bitmap))
-            val out = File("build/screenshots/soft-classic-$name.png")
+            val out = File("build/screenshots/$themeId-$name.png")
             out.parentFile!!.mkdirs()
             out.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             bitmap.recycle()
@@ -182,14 +187,14 @@ class ThemeSettingsTest {
             app.prefs.language = language
             activity.applyLanguage()
             layout()
-            choose("soft-classic")
+            choose(themeId)
             render("settings-$language")
             activity.home()
             assertTrue(activity.current is HomeScreen)
             render("home-$language")
             activity.push(ManualScreen(activity))
             render("manual-$language")
-            assertEquals("soft-classic", app.prefs.themeId)
+            assertEquals(themeId, app.prefs.themeId)
             assertEquals(Ui.theme.accent, Ui.ACCENT)
         }
     }
