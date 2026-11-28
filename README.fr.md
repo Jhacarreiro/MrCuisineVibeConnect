@@ -175,7 +175,8 @@ distributions pas encore essayées.
   dans la liste. Les réglages écrits dans les étapes (« 5 min/100 °C/vitesse 1 », « 10 sec/vitesse 5 »,
   « Turbo 3 fois », « mode pétrin 2 min ») sont proposés et à vérifier avant de partir, comme pour les
   recettes importées. Le robot ne garde qu'un jeton (« Toque (robot) », révocable dans Mealie), jamais
-  le mot de passe.
+  le mot de passe. Les mots que Toque lit dans les étapes, et les pesées qu'il propose (« Ajouter 20 g
+  d'huile d'olive ») : [docs/MEALIE.md](docs/MEALIE.md).
 - **Auteur, notes et avis** : chaque recette affiche qui l'a publiée et sa note sur le site, et la
   fiche charge les commentaires des utilisateurs (avec les réponses de Monsieur Cuisine).
 - **Recherche qui marche** : insensible aux accents, aux pluriels et aux fautes de frappe

@@ -170,7 +170,8 @@ distributions not tested yet.
   the robot, read-only, nightly or on demand, with a "Mealie" chip in the list. Settings written in
   the steps ("5 min/100 °C/speed 1", "10 sec/speed 5", "Turbo 3 times", "dough mode 2 min") are
   suggested and must be checked before they start, like imported recipes. Only a token of the robot is
-  kept ("Toque (robot)", revocable in Mealie), never the password.
+  kept ("Toque (robot)", revocable in Mealie), never the password. The words Toque reads in the steps,
+  and the weighings it suggests ("Add 20 g olive oil"): [docs/MEALIE.en.md](docs/MEALIE.en.md).
 - **Author, ratings and reviews**: each recipe shows who published it and its rating on the site,
   and the recipe page loads the users' comments (with Monsieur Cuisine's replies).
 - **Search that works**: ignores accents, plurals and typos ("bechamle", "risoto"), in any alphabet
