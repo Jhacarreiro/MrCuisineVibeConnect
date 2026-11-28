@@ -160,6 +160,7 @@ class RobotCompanion(private val app: ToqueApp) {
         } catch (_: Exception) {
             ""
         }
+        // Keep the legacy wire vocabulary: named dark palettes report dark, never their local ID.
         hub.updateRobot(RobotInfo(appVersion = version, language = I18n.code,
             accent = String.format(java.util.Locale.ROOT, "#%06X", Ui.ACCENT and 0xFFFFFF),
             theme = if (Ui.light) "light" else "dark"))

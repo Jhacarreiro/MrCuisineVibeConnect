@@ -22,18 +22,19 @@ changes, preserve supported workflows, and verify each slice before moving on.
 - [x] Step 5 — Supply decorative ring defaults without changing status colours,
   brightness or explicit overrides; provide a separate opt-in ring-colour reset.
   Implementation and automated verification are complete.
-- [ ] Step 6 — Complete companion compatibility review. Existing light/dark and
-  accent-only behaviour already has regression coverage; keep older phones working.
+- [x] Step 6 — Review companion compatibility and cover legacy reporting, echoed
+  modes, accent changes, mode transitions and rejected requests over real local HTTP.
 - [ ] Step 7 — Complete device acceptance: Android 6/Connect and Smart appearance,
   shadow clipping, responsiveness, process restart/reboot, ring colours and standby.
 - [ ] Step 8 — Prepare the upstream contribution after acceptance and scope review.
 
 ## Completed evidence
 
-Steps 3 and 4 are on `codex/named-themes`:
+Implementation is on `codex/named-themes`:
 
 - Step 3: `f2f324b1d4fa7d51655351d03945b45bcf985b01` — preference migration.
 - Step 4: `de0de78c01aa76a8d6ef1473cea70f2db220aa54` — selector and screen reset.
+- Step 5: `fc8fd97a21cb7167c76e91add22c7b82be37ebf8` — decorative ring defaults and repository plan.
 - Step 4 checks: 571 core tests passed, 2 skipped; 22 focused Android tests passed;
   Connect and Smart release builds passed; FR/EN/ES native settings renders reviewed.
 
@@ -57,7 +58,29 @@ See [THEMES.md](THEMES.md) for behaviour contracts and per-step verification.
   priority/deduplication, the existing knob screen, and theme/phone regressions.
 - Connect and Smart release builds passed.
 - Native FR/EN/ES ring settings renders reviewed at 1024×600 without clipped controls.
-- Next: step 6, companion compatibility review. Device acceptance remains open.
+- Companion review follows in step 6. Device acceptance remains open.
+
+## Step 6 acceptance and verification
+
+- [x] All four palettes publish legacy `dark`/`light` plus their resolved accent.
+- [x] Echoing the reported appearance leaves the theme, overrides, activity and
+  appearance journal unchanged; a new accent with echoed `dark` retains named themes.
+- [x] Actual light/dark transitions preserve explicit accents and ring overrides
+  with and without an activity. With no accent override, the destination default is used.
+- [x] Local theme IDs are rejected atomically by the legacy route; busy refusals
+  preserve named appearance and preferences. Existing cooking/overlay guards pass.
+- [x] Document the unchanged protocol in [COMPANION.md](COMPANION.md).
+- [x] Focused Android suite: all 34 passed, including 12 appearance integration tests.
+  Core task passed (unchanged inputs, up to date): 571 passed, 2 optional tests skipped.
+- [x] Final Connect and Smart release builds passed.
+
+No production defect was found in this review. Changes add regression coverage,
+protocol documentation and a short comment; no runtime behaviour or wire format
+was changed. Tests use the existing companion client over local HTTP and simulated
+robot hardware, not a released phone APK paired with a physical robot.
+
+Next: step 7, device acceptance. Include a real paired phone in the visual,
+restart/reboot and ring checks before preparing the upstream contribution.
 
 ## Deferred and pending
 

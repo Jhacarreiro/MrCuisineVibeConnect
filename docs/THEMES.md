@@ -1,4 +1,4 @@
-# Themes: palette foundation and preferences (steps 2–5)
+# Themes: palette foundation and preferences (steps 2–6)
 
 `Ui` owns the active `ThemePalette` and exposes the existing colour accessors.
 The static definitions live alongside it in `ui/ThemePalette.kt`; there is no
@@ -161,3 +161,20 @@ Progress checklist: [THEMES_PLAN.md](THEMES_PLAN.md).
 
 Step 5 implementation is complete; the repository plan is updated. Physical LED
 colour appearance, device restarts and performance still need robot acceptance.
+
+## Step 6: companion compatibility review
+
+The existing compatibility path passed without a runtime or protocol change.
+`PhoneSetsAppearanceTest` now exercises all palette reports and echoed appearances,
+accent changes alongside echoed dark mode, light/dark round trips with and without
+an activity, default-accent resolution, rejection of local theme IDs, and busy
+refusal with a named theme selected. Explicit ring overrides remain intact.
+
+The route and transition table are documented in [COMPANION.md](COMPANION.md#named-robot-themes-and-older-phones).
+The phone still receives only `dark`/`light` and the resolved accent; named-theme
+selection stays on the robot. No core or phone-client source was modified.
+
+Verification: all 34 focused Android tests passed (12 companion appearance tests).
+The unchanged core task passed up to date: 571 passed and 2 optional tests skipped.
+Final Connect and Smart release builds passed. Step 6 is complete.
+Real phone APK/robot acceptance remains pending in step 7 of [THEMES_PLAN.md](THEMES_PLAN.md).
