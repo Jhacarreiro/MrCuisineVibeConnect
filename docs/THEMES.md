@@ -178,3 +178,29 @@ Verification: all 34 focused Android tests passed (12 companion appearance tests
 The unchanged core task passed up to date: 571 passed and 2 optional tests skipped.
 Final Connect and Smart release builds passed. Step 6 is complete.
 Real phone APK/robot acceptance remains pending in step 7 of [THEMES_PLAN.md](THEMES_PLAN.md).
+
+## Soft Classic: fifth built-in theme
+
+`soft-classic` is a light theme inspired by the supplied reference images:
+soft grey-white surfaces, charcoal text and amber accents. Its translated name is
+Classique doux / Soft Classic / Clásico suave (FR/EN/ES). It reports `light` to
+legacy phones and retains white decorative ring defaults.
+
+Only this theme enables `raisedControls`. Home tiles use grey line icons without
+accent discs; the search field has a recessed edge. Manual value cards, the
+measured-temperature panel, standard surface cards and secondary buttons use
+moulded edges. `Ui.reliefSurface` builds native gradient layers with a handful of
+translucent shadow shapes, plus native elevation on raised controls. Layers are
+created when views are built/refreshed, with no bitmap blur or per-frame allocation.
+Visual insets do not change padding, hit targets, control order or navigation.
+Selected manual cards retain an amber outline; text uses contrast-adjusted ink.
+
+The four previous themes keep their rendering branches. No cooking or safety
+logic, preference schema, ring settings or companion wire fields are changed.
+The reference's circular manual dials are not part of this style-only addition.
+Device-level shadow appearance and performance remain part of step 7 acceptance.
+
+Verification: 36 focused Android tests passed, including theme selection, contrast,
+unchanged padding and companion mode echoes. Core: 571 passed, 2 optional tests
+skipped. Native home/manual/settings renders reviewed in FR/EN/ES at 1024 × 600.
+Connect and Smart release builds passed. Physical-device acceptance remains pending.

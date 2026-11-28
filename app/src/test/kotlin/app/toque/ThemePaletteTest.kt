@@ -68,6 +68,34 @@ class ThemePaletteTest {
         }
     }
 
+    @Test fun softClassicHasReadableInkAndReliefWithoutChangingControlGeometry() {
+        val context = RuntimeEnvironment.getApplication()
+        Ui.setTheme("original")
+        val original = Ui.card(context)
+        val originalValue = app.toque.ui.ValueCard(context, "Time", app.toque.ui.Icon.Kind.CLOCK)
+        Ui.setTheme("soft-classic")
+        assertTrue(Ui.light)
+        assertTrue(Ui.accepts(Ui.ACCENT))
+        assertEquals(ThemePalettes.softClassic.accent, Ui.ACCENT)
+        val backs = listOf(Ui.BG, Ui.SURFACE, Ui.SURFACE2, Ui.SURFACE3) + Ui.theme.bgGradient + Ui.theme.surfaceGradient
+        for (back in backs) for (ink in listOf(Ui.TEXT, Ui.TEXT2, Ui.TEXT3, Ui.ACCENT_INK))
+            assertTrue("soft classic ink contrast", ColourWheel.contrast(ink, back) >= 4.5)
+        assertTrue(ColourWheel.contrast(Ui.ON_ACCENT, Ui.ACCENT) >= 4.5)
+        val raised = Ui.card(context)
+        assertTrue(raised.background is android.graphics.drawable.LayerDrawable)
+        assertEquals(original.paddingLeft, raised.paddingLeft)
+        assertEquals(original.paddingTop, raised.paddingTop)
+        val value = app.toque.ui.ValueCard(context, "Time", app.toque.ui.Icon.Kind.CLOCK)
+        assertEquals(originalValue.paddingLeft, value.paddingLeft)
+        assertEquals(originalValue.paddingBottom, value.paddingBottom)
+        value.select(true)
+        assertEquals(originalValue.paddingLeft, value.paddingLeft)
+        assertEquals(8, (value.background as android.graphics.drawable.LayerDrawable).numberOfLayers)
+        Ui.setTheme("light")
+        assertTrue(Ui.card(context).background is GradientDrawable)
+        assertFalse(Ui.theme.raisedControls)
+    }
+
     @Test fun cardEffectsAreOptionalAndDoNotChangePadding() {
         Ui.setTheme("original")
         val context = RuntimeEnvironment.getApplication()

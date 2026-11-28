@@ -869,7 +869,7 @@ clair » (no alert). `504 timeout` / `no_answer` as for the other commands. A ro
 #### Named robot themes and older phones
 
 The robot's local theme IDs do not extend this route or change the wire protocol.
-Light reports `light`; Original, Flat Dark and Christmas report `dark`.
+Light and Soft Classic report `light`; Original, Flat Dark and Christmas report `dark`.
 `robot.accent` is the resolved screen accent, including a palette's default when
 no override is saved. `robot.anyAccent` retains its existing meaning.
 
@@ -884,7 +884,8 @@ no override is saved. `robot.anyAccent` retains its existing meaning.
 
 When no accent override exists, a mode transition uses the destination palette's
 default. An unchanged mode is filtered before application, even when an accent
-change accompanies it: `dark` echoed from Christmas does not select Original.
+change accompanies it: `dark` echoed from Christmas does not select Original; `light` echoed from Soft
+Classic does not select Light.
 The same preference rules apply when no activity is open, and the refreshed state
 reports the applied appearance. Explicit ring settings are never rewritten by
 appearance requests; unset decorative tints follow the selected local palette.

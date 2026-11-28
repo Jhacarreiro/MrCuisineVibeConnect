@@ -13,15 +13,15 @@ class ThemeCatalogTest {
     @After fun resetLanguage() { I18n.current = I18n.FRENCH }
 
     @Test fun stableIdsAndFallback() {
-        assertEquals(listOf("original", "light", "flat-dark", "christmas"), ThemePalettes.all.map { it.id })
+        assertEquals(listOf("original", "light", "flat-dark", "christmas", "soft-classic"), ThemePalettes.all.map { it.id })
         assertSame(ThemePalettes.original, ThemePalettes.resolve("missing"))
     }
 
     @Test fun translatedNamesAreResolvedAtDisplayTime() {
         val expected = mapOf(
-            "fr" to listOf("Toque original", "Clair", "Sombre uni", "Noël"),
-            "en" to listOf("Toque Original", "Light", "Flat Dark", "Christmas"),
-            "es" to listOf("Toque original", "Claro", "Oscuro plano", "Navidad"),
+            "fr" to listOf("Toque original", "Clair", "Sombre uni", "Noël", "Classique doux"),
+            "en" to listOf("Toque Original", "Light", "Flat Dark", "Christmas", "Soft Classic"),
+            "es" to listOf("Toque original", "Claro", "Oscuro plano", "Navidad", "Clásico suave"),
         )
         for ((code, names) in expected) {
             I18n.current = if (code == "fr") I18n.FRENCH else

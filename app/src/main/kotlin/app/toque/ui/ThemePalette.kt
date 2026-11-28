@@ -33,6 +33,7 @@ data class ThemePalette(
     val surfaceGradient: List<Int> = emptyList(),
     val cardElevation: Float = 0f,
     val cardHighlight: Int = 0,
+    val raisedControls: Boolean = false,
     val faultBackground: Int = 0xFF3A1416.toInt(),
     // Decorative defaults only; RingLook keeps the status-colour contract authoritative.
     val ringTint: RingLook.Tint = RingLook.Tint.WHITE,
@@ -122,6 +123,17 @@ internal object ThemePalettes {
         ringTint = RingLook.Tint.YELLOW, ringStandbyTint = RingLook.Tint.YELLOW,
         accent = 0xFFFFB547.toInt(), onAccent = 0xFF1E1508.toInt(),
     )
-    val all: List<ThemePalette> = listOf(original, light, flatDark, christmas)
+    val softClassic = light.copy(
+        id = "soft-classic", nameKey = trKey("Classique doux"),
+        bg = 0xFFF0F3F6.toInt(), surface = 0xFFF4F6F8.toInt(),
+        surface2 = 0xFFECF0F3.toInt(), surface3 = 0xFFE7ECF0.toInt(),
+        stroke = 0xFFC4CCD5.toInt(), text = 0xFF343C45.toInt(),
+        text2 = 0xFF525D68.toInt(), text3 = 0xFF606B76.toInt(),
+        bgGradient = listOf(0xFFF8FAFC.toInt(), 0xFFEDF1F5.toInt()),
+        surfaceGradient = listOf(0xFFFCFDFE.toInt(), 0xFFEDF1F5.toInt()),
+        cardHighlight = 0xFFFFFFFF.toInt(), cardElevation = 4f, raisedControls = true,
+        accent = 0xFFFFB018.toInt(), onAccent = 0xFF30220C.toInt(),
+    )
+    val all: List<ThemePalette> = listOf(original, light, flatDark, christmas, softClassic)
     fun resolve(id: String): ThemePalette = all.firstOrNull { it.id == id } ?: original
 }

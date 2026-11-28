@@ -4,9 +4,11 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Outline
+import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.text.TextUtils
@@ -181,6 +183,35 @@ object Ui {
             if (strokeWidth > 0) setStroke(u(strokeWidth), strokeColor)
         }
 
+    /** Moulded edge with a few translucent native shapes: no bitmap blur or per-frame work.
+     * Shadows stay within the view; insets are visual only and never alter touch geometry. */
+    fun reliefSurface(radius: Float, inset: Boolean = false, selected: Boolean = false): Drawable {
+        val layers = mutableListOf<Drawable>()
+        if (!inset) repeat(5) { step ->
+            layers += round((STROKE and 0x00FFFFFF) or ((8 + step * 4) shl 24), radius - step / 2f)
+        }
+        val edgeIndex = layers.size
+        val edge = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            if (inset) intArrayOf(STROKE, theme.cardHighlight) else intArrayOf(theme.cardHighlight, SURFACE))
+        edge.cornerRadius = uf(radius - if (inset) 0f else 4f)
+        layers += edge
+        val face = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            if (inset) theme.surfaceGradient.reversed().toIntArray() else theme.surfaceGradient.toIntArray())
+        face.cornerRadius = uf(radius - if (inset) 2f else 6f)
+        layers += face
+        if (selected) layers += round(Color.TRANSPARENT, radius - 4f, ACCENT, 2.5f)
+        return object : LayerDrawable(layers.toTypedArray()) {
+            override fun getPadding(padding: Rect): Boolean { padding.set(0, 0, 0, 0); return false }
+        }.apply {
+            if (inset) setLayerInset(1, u(2), u(2), u(2), u(2)) else {
+                repeat(5) { step -> setLayerInset(step, u(step), u(4 + step), u(step), u(step)) }
+                setLayerInset(edgeIndex, u(4), u(1), u(4), u(6))
+                setLayerInset(edgeIndex + 1, u(6), u(3), u(6), u(8))
+                if (selected) setLayerInset(edgeIndex + 2, u(4), u(1), u(4), u(6))
+            }
+        }
+    }
+
     fun pressable(base: Drawable, radius: Float, ripple: Int = rippleColor): Drawable =
         RippleDrawable(ColorStateList.valueOf(ripple), base, round(Color.WHITE, radius))
 
@@ -317,8 +348,10 @@ object Ui {
         val row = horizontal(c, Gravity.CENTER)
         row.minimumHeight = u(height)
         row.setPadding(u(22), 0, u(22), 0)
-        val base = if (style == Style.GHOST) round(Color.TRANSPARENT, height / 2f, STROKE, 1.5f) else round(bg, height / 2f)
+        val base = if (theme.raisedControls && style == Style.SECONDARY) reliefSurface(height / 2f)
+            else if (style == Style.GHOST) round(Color.TRANSPARENT, height / 2f, STROKE, 1.5f) else round(bg, height / 2f)
         row.background = pressable(base, height / 2f)
+        if (theme.raisedControls && style == Style.SECONDARY) row.elevation = uf(2f)
         if (icon != null) {
             row.addView(Icon(c, icon, fg), LinearLayout.LayoutParams(u(textSize * 1.3f), u(textSize * 1.3f)).apply {
                 if (label.isNotEmpty()) rightMargin = u(10)
@@ -501,7 +534,8 @@ object Ui {
     }
 
     fun card(c: Context, radius: Float = 24f, color: Int = SURFACE): LinearLayout = vertical(c).apply {
-        background = if (color == SURFACE && theme.surfaceGradient.isNotEmpty()) {
+        background = if (color == SURFACE && theme.raisedControls) reliefSurface(radius)
+        else if (color == SURFACE && theme.surfaceGradient.isNotEmpty()) {
             GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, theme.surfaceGradient.toIntArray()).apply {
                 cornerRadius = uf(radius)
                 if (theme.cardHighlight != 0) setStroke(u(1), theme.cardHighlight)

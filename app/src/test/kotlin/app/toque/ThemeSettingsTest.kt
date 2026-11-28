@@ -14,6 +14,8 @@ import app.toque.machine.MachineService
 import app.toque.ui.MainActivity
 import app.toque.ui.Ui
 import app.toque.ui.screens.KnobLightScreen
+import app.toque.ui.screens.ManualScreen
+import app.toque.ui.screens.HomeScreen
 import app.toque.ui.screens.SettingsScreen
 import org.junit.After
 import org.junit.Assert.*
@@ -92,7 +94,7 @@ class ThemeSettingsTest {
 
     @Test fun selectorPersistsEachThemeAndKeepsSettingsOpen() {
         start()
-        for (id in listOf("christmas", "flat-dark", "light", "original")) {
+        for (id in listOf("christmas", "flat-dark", "light", "soft-classic", "original")) {
             val before = activity
             choose(id)
             assertNotSame(before, activity)
@@ -155,6 +157,40 @@ class ThemeSettingsTest {
             bitmap.recycle()
             activity.back()
             layout()
+        }
+    }
+
+    @Test fun softClassicRendersHomeManualAndSettingsInThreeLanguages() {
+        start()
+        choose("soft-classic")
+        val deadline = System.currentTimeMillis() + 10000
+        while (!app.machine.snapshot.ready && System.currentTimeMillis() < deadline) {
+            idle()
+            Thread.sleep(30)
+        }
+        assertTrue(app.machine.snapshot.ready)
+        fun render(name: String) {
+            layout()
+            val bitmap = Bitmap.createBitmap(1024, 600, Bitmap.Config.ARGB_8888)
+            activity.window.decorView.draw(Canvas(bitmap))
+            val out = File("build/screenshots/soft-classic-$name.png")
+            out.parentFile!!.mkdirs()
+            out.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            bitmap.recycle()
+        }
+        for (language in listOf("fr", "en", "es")) {
+            app.prefs.language = language
+            activity.applyLanguage()
+            layout()
+            choose("soft-classic")
+            render("settings-$language")
+            activity.home()
+            assertTrue(activity.current is HomeScreen)
+            render("home-$language")
+            activity.push(ManualScreen(activity))
+            render("manual-$language")
+            assertEquals("soft-classic", app.prefs.themeId)
+            assertEquals(Ui.theme.accent, Ui.ACCENT)
         }
     }
 

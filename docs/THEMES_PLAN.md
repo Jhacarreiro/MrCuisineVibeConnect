@@ -82,6 +82,27 @@ robot hardware, not a released phone APK paired with a physical robot.
 Next: step 7, device acceptance. Include a real paired phone in the visual,
 restart/reboot and ring checks before preparing the upstream contribution.
 
+## Additional theme — Soft Classic
+
+Requested after step 6, inspired by the supplied Lidl-style reference images.
+This is a new fifth theme, not a replacement for Original or Light.
+
+- [x] Add stable ID `soft-classic` and translated names: Classique doux (FR),
+  Soft Classic (EN), Clásico suave (ES), plus all other bundled languages.
+- [x] Use pale grey-white surfaces, charcoal text, grey outline home icons and amber accents.
+- [x] Add raised edges and soft layered shadows to home tiles, manual cards and
+  secondary buttons; give the home search field a recessed edge.
+- [x] Keep hit targets, navigation, cooking controls, status colours and ring overrides intact.
+- [x] Verify palette/contrast, geometry, selection and companion regressions: all 36
+  focused Android tests passed; core: 571 passed, 2 optional tests skipped.
+- [x] Review native home/manual/settings renders in FR/EN/ES at 1024 × 600.
+- [x] Build Connect and Smart release APKs successfully.
+- [ ] Validate shadows, readability and responsiveness on the physical robot (step 7).
+
+The existing manual layout is retained. The reference's three circular dials
+would require a separate interaction/layout redesign. No image backgrounds,
+bitmap blur or continuously animated shadows are introduced.
+
 ## Deferred and pending
 
 Home-screen image backgrounds remain a separate discussion with the creator.

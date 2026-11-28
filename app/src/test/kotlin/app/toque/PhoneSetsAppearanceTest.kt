@@ -253,13 +253,14 @@ class PhoneSetsAppearanceTest {
         }
     }
 
-    @Test fun darkEchoAlongsideNewAccentKeepsNamedThemeAndRingOverrides() {
+    @Test fun modeEchoAlongsideNewAccentKeepsNamedThemeAndRingOverrides() {
         val phone = start()
         setRingOverrides()
         val ring = app().prefs.ring
-        for (id in listOf("flat-dark", "christmas")) {
+        for (id in listOf("flat-dark", "christmas", "soft-classic")) {
             selectLocally(id)
-            assertTrue(offMain { phone.setAppearance("#4FC3F7", "dark") }.ok)
+            val legacy = if (Ui.light) "light" else "dark"
+            assertTrue(offMain { phone.setAppearance("#4FC3F7", legacy) }.ok)
             idle(3)
             assertEquals(id, app().prefs.themeId)
             assertEquals(id, Ui.theme.id)
