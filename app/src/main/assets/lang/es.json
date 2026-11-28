@@ -1053,5 +1053,14 @@
   "Pendant un programme : %s": "Durante un programa: %s",
   "jamais": "nunca",
   "luminosité réduite": "brillo reducido",
-  "après %d min": "tras %d min"
+  "après %d min": "tras %d min",
+  "Clavier": "Teclado",
+  "Utilisé": "En uso",
+  "Utiliser": "Usar",
+  "Changement de clavier…": "Cambiando de teclado…",
+  "Clavier du robot : %s": "Teclado del robot: %s",
+  "Cette action demande l'accès root (Magisk).": "Esta acción necesita acceso root (Magisk).",
+  "Ce clavier ne peut pas être choisi d'ici.": "Este teclado no se puede elegir desde aquí.",
+  "Le clavier n'a pas pu être changé : %s": "No se ha podido cambiar el teclado: %s",
+  "Cet écran ne s'ouvre pas depuis Toque.": "Esta pantalla no se abre desde Toque."
 }

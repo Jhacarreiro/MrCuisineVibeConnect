@@ -1053,5 +1053,14 @@
   "Pendant un programme : %s": "Podczas programu: %s",
   "jamais": "nigdy",
   "luminosité réduite": "zmniejszona jasność",
-  "après %d min": "po %d min"
+  "après %d min": "po %d min",
+  "Clavier": "Klawiatura",
+  "Utilisé": "Używana",
+  "Utiliser": "Użyj",
+  "Changement de clavier…": "Zmiana klawiatury…",
+  "Clavier du robot : %s": "Klawiatura robota: %s",
+  "Cette action demande l'accès root (Magisk).": "Ta czynność wymaga dostępu root (Magisk).",
+  "Ce clavier ne peut pas être choisi d'ici.": "Tej klawiatury nie można wybrać z tego miejsca.",
+  "Le clavier n'a pas pu être changé : %s": "Nie udało się zmienić klawiatury: %s",
+  "Cet écran ne s'ouvre pas depuis Toque.": "Tego ekranu nie można otworzyć z Toque."
 }
