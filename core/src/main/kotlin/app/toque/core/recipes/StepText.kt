@@ -134,7 +134,7 @@ object StepText {
         val grams = Math.round(if (KILO.matches(q.groupValues[2].lowercase())) value * 1000 else value).toInt()
         if (grams !in 1..3000) return null
         val rest = SENTENCE_END.split(t.substring(q.range.last + 1), 2)[0]
-        val name = OF.replace(rest.trim(), "").trim().trimEnd(',', ':').take(40).trim()
+        val name = NAME_END.split(OF.replace(rest.trim(), ""), 2)[0].trim().trimEnd(',', ':').take(40).trim()
         return Weigh(name, grams)
     }
 
@@ -143,6 +143,8 @@ object StepText {
     private val KILO = Regex("kg|kilos?|kilogrammes?|kilograms?|kilogramm")
     private val RANGE_BEFORE = Regex("(?i)\\d\\s*(?:-|–|—|à|a|to|bis|ou|or)\\s*$")
     private val SENTENCE_END = Regex("[.!?;\\n(]|\\s(?:puis|ensuite|et|then|and|dann|und|luego|y|i|poi|e)\\s")
+    /** Ce qui suit le nom : « dans le bol », « into the bowl », « im Mixtopf »… */
+    private val NAME_END = Regex("(?i)[,:]|\\s(?:dans|au|sur|in|into|on|onto|im|ins|en|al|nel|nella|sul|sulla)\\s")
     private val OF = Regex("(?i)^(?:de\\s+la\\s+|de\\s+l'|de\\s+|des\\s+|du\\s+|d'|of\\s+|von\\s+|vom\\s+|del\\s+|di\\s+|della\\s+)")
 
     /** La seule durée de [clause] (fourchette : la plus petite), en secondes ; null s'il n'y en a pas exactement une. */

@@ -634,25 +634,25 @@ class ControllerTest {
         b.step(1_000)
         b.c.setStandby(true)
         val frame = b.c.tick()
-        assertFalse(frame[1] == Operation.SLEEP.wire)
+        assertTrue((frame[3].toInt() and 0xFF) != Operation.SLEEP.wire)
         b.clock.now += ControllerConfig().staleMs + 100
         b.c.tick()
         assertEquals(LinkState.LOST, b.c.snapshot().link)
-        assertEquals(FaultCode.COMM_LOST, b.c.snapshot().faultCode)
+        assertEquals(FaultCode.COMM_LOST.name, b.c.snapshot().faultCode)
     }
 
     @Test fun standbySilencesLinkLossWhenIdleAndRestoresOnWake() {
         val b = Bench().ready()
         b.c.setStandby(true)
         val sleepFrame = b.c.tick()
-        assertEquals(Operation.SLEEP.wire, sleepFrame[1])
+        assertEquals(Operation.SLEEP.wire, sleepFrame[3].toInt() and 0xFF)
         b.clock.now += ControllerConfig().staleMs + 5_000
         b.c.tick()
         assertEquals(LinkState.READY, b.c.snapshot().link)
         assertFalse(b.c.snapshot().hasFault)
         b.c.setStandby(false)
         val wakeFrame = b.c.tick()
-        assertEquals(Operation.STOP.wire, wakeFrame[1])
+        assertEquals(Operation.STOP.wire, wakeFrame[3].toInt() and 0xFF)
     }
 
     @Test fun nothingStartsDuringStandbyAndWakingTwiceKeepsLinkLossDetection() {
@@ -678,8 +678,8 @@ class ControllerTest {
 
     @Test fun standbyIgnoredOnSmartCodec() {
         val clock = FakeClock()
-        val c = MachineController(clock, ControllerConfig(), SmartCodec())
-        c.onTransportUp("banc")
+        val c = MachineController(clock, ControllerConfig())
+        c.onTransportUp("banc", SmartCodec())
         c.setStandby(true)
         val frame = c.tick()
         assertFalse(c.snapshot().hasFault)

@@ -104,7 +104,7 @@ class StepTextTest {
     /** #137 : une pesée écrite dans l'étape, seulement quand il n'y a pas de doute. */
     @Test fun weighingWrittenInAStep() {
         assertEquals(Weigh("huile d'olive", 20), StepText.weigh("Ajouter 20 g d'huile d'olive."))
-        assertEquals(Weigh("farine", 1500), StepText.weigh("Add 1.5 kg of flour, then mix."))
+        assertEquals(Weigh("flour", 1500), StepText.weigh("Add 1.5 kg of flour, then mix."))
         assertEquals(Weigh("lait", 250), StepText.weigh("Versez 250 g de lait dans le bol"))
         assertEquals(Weigh("azúcar", 80), StepText.weigh("Añadir 80 g de azúcar."))
         // Deux quantités, une fourchette, pas de verbe, des gousses, « pour » : rien.
