@@ -132,6 +132,8 @@ class SettingsScreen(a: MainActivity, private val startOn: Family? = null) : Scr
         // ---- À droite, une page par famille dans une même carte : seule celle de la famille ouverte se voit.
         val box = Ui.vertical(c)
         box.setPadding(Ui.u(24), Ui.u(6), Ui.u(24), Ui.u(10))
+        box.clipToPadding = false
+        box.clipChildren = false
         for (f in families) {
             val page = Ui.vertical(c)
             pages += page
@@ -568,7 +570,10 @@ class SettingsScreen(a: MainActivity, private val startOn: Family? = null) : Scr
         head.addView(texts, LinearLayout.LayoutParams(0, Ui.WRAP, 1f))
         head.addView(reset, Ui.lp(Ui.WRAP, Ui.WRAP))
         p.addView(head, Ui.lp(t = 14, b = 4))
-        p.addView(list, Ui.lp())
+        // La liste déborde de la marge de la page (24 de chaque côté) pour que le clignotement aille de bord à bord.
+        p.clipChildren = false
+        list.clipChildren = false
+        p.addView(list, Ui.lp(l = -24, r = -24))
         renderPrograms(list, reset, null)
     }
 
@@ -615,6 +620,7 @@ class SettingsScreen(a: MainActivity, private val startOn: Family? = null) : Scr
                 }
                 renderPrograms(list, reset, null)
             }
+            row.setPadding(Ui.u(24), 0, Ui.u(24), 0)
             row.getChildAt(0).alpha = if (hidden) 0.55f else 1f
             // Nom, 32, ▲, 0, ▼, 24, interrupteur (zones tactiles : rond de 38 + 8 de chaque côté).
             val zone = Ui.u(38 + 16)
@@ -623,7 +629,7 @@ class SettingsScreen(a: MainActivity, private val startOn: Family? = null) : Scr
             (row.getChildAt(3).layoutParams as LinearLayout.LayoutParams).leftMargin = Ui.u(24)
             if (f == moved) {
                 // Un clignotement de la couleur de l'appli, très transparent.
-                row.background = Ui.round((Ui.ACCENT and 0xFFFFFF) or 0x33000000, 14f)
+                row.background = ColorDrawable((Ui.ACCENT and 0xFFFFFF) or 0x33000000)
                 row.postDelayed({ row.background = null }, 300)
                 row.post { row.requestRectangleOnScreen(android.graphics.Rect(0, -Ui.u(8), row.width, row.height + Ui.u(8)), false) }
             }
