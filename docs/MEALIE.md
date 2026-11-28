@@ -19,7 +19,7 @@ Un seul réglage par étape, écrit comme sur un robot de cuisine : `5 min/100 �
 | Sens inverse | `inverse`, `sens inverse`, `reverse`, `CCW`, `counter-clockwise`, `anticlockwise`, `antihoraire`, `Linkslauf`, `Gegenlauf`, `giro inverso`, `giro a la izquierda`, `gir invers`, `antiorario`, `↺` `⟲` `↶` |
 | Fouet | `fouet`, `whisk`, `butterfly`, `Rühraufsatz`, `Schmetterling`, `mariposa`, `papallona`, `farfalla` (pas quand la phrase dit de le retirer) |
 | Turbo | `Turbo`, avec `3 fois`, `3x`, `x3`, `3 impulsions`, `3 times`, `3 mal`… |
-| Programmes | `mode pétrin`, `programme pétrir`, `knead`, `Teigmodus`, `modo amasar`… ; `mode vapeur`, `steam mode`, `Dampfgarmodus`… ; `mode rissoler`, `browning mode`, `Anbratmodus`… + une durée |
+| Programmes | `mode pétrin`, `programme pétrir`, `knead mode`, `Teigmodus`, `modo amasar`… ; `mode vapeur`, `steam mode`, `Dampfgarmodus`… ; `mode rissoler`, `browning mode`, `Anbratmodus`… + une durée |
 
 Pas de proposition : deux vitesses dans une étape, une vitesse et un Turbo ensemble, `Varoma`, °F, les
 vitesses « soft », une cuisson manuelle sans vitesse écrite, un réglage que votre robot ne sait pas faire.

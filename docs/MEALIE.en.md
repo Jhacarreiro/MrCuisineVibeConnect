@@ -19,7 +19,7 @@ One setting per step, written like on a cooking robot: `5 min/100 °C/speed 1`, 
 | Reverse | `reverse`, `inverse`, `sens inverse`, `CCW`, `counter-clockwise`, `anticlockwise`, `antihoraire`, `Linkslauf`, `Gegenlauf`, `giro inverso`, `giro a la izquierda`, `gir invers`, `antiorario`, `↺` `⟲` `↶` |
 | Whisk | `whisk`, `butterfly`, `fouet`, `Rühraufsatz`, `Schmetterling`, `mariposa`, `papallona`, `farfalla` (not when the sentence says to remove it) |
 | Turbo | `Turbo`, with `3 times`, `3 fois`, `3x`, `x3`, `3 pulses`, `3 mal`… |
-| Programs | `knead`/`dough mode`, `mode pétrin`, `Teigmodus`, `modo amasar`… ; `steam mode`, `mode vapeur`, `Dampfgarmodus`… ; `browning mode`, `mode rissoler`, `Anbratmodus`… + a duration |
+| Programs | `knead mode`, `dough mode`, `mode pétrin`, `Teigmodus`, `modo amasar`… ; `steam mode`, `mode vapeur`, `Dampfgarmodus`… ; `browning mode`, `mode rissoler`, `Anbratmodus`… + a duration |
 
 Not suggested: two speeds in a step, a speed and a Turbo together, `Varoma`, °F, "soft" speeds, a
 manual cooking without a written speed, a setting your robot cannot do.

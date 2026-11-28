@@ -138,7 +138,7 @@ object StepText {
         return Weigh(name, grams)
     }
 
-    private val ADD = Regex("(?i)(?<![\\p{L}])(?:ajout\\p{L}*|vers\\p{L}*|mett\\p{L}*|incorpor\\p{L}*|add|adding|put|zugeben|gib|geben|hinzuf\\p{L}*|a[nñ]ad\\p{L}*|ech\\p{L}*|afeg\\p{L}*|aboqu\\p{L}*|aggiung\\p{L}*|vers[ai]\\p{L}*)(?![\\p{L}])")
+    private val ADD = Regex("(?i)(?<![\\p{L}])(?:ajout\\p{L}*|vers\\p{L}*|mett\\p{L}*|incorpor\\p{L}*|add|adding|put|zugeben|gib|geben|hinzuf\\p{L}*|a[nñ]ad\\p{L}*|ech\\p{L}*|afeg\\p{L}*|abo[cq]\\p{L}*|aggiung\\p{L}*|vers[ai]\\p{L}*)(?![\\p{L}])")
     private val GRAMS = Regex("(?i)(?<![\\d.,])(\\d+(?:[.,]\\d+)?)\\s*(kg|kilos?|kilogrammes?|kilograms?|kilogramm|g|gr|grammes?|grams?|gramm|gramos|grams|grammi)(?![\\p{L}\\d])")
     private val KILO = Regex("kg|kilos?|kilogrammes?|kilograms?|kilogramm")
     private val RANGE_BEFORE = Regex("(?i)\\d\\s*(?:-|–|—|à|a|to|bis|ou|or)\\s*$")
