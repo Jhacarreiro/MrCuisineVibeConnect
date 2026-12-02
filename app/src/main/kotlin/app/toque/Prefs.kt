@@ -113,6 +113,8 @@ class Prefs(context: Context) {
     var accentColor: Int by intPref("accentColor", 0)
     /** Thème clair (fond clair) ; faux = bleu nuit d'origine. */
     var lightTheme: Boolean by boolPref("lightTheme", false)
+    /** Au démarrage, ouvrir directement la cuisson manuelle (comme l'appli d'origine). */
+    var startManual: Boolean by boolPref("startManual", false)
     /** Un téléphone appairé peut lancer une cuisson manuelle (Réglages › Compagnon). */
     var remoteStart: Boolean by boolPref("remoteStart", true)
     /** Recettes : tare automatique en arrivant sur une étape de pesée. */
