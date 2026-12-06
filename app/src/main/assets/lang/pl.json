@@ -1077,5 +1077,18 @@
   "Préchauffage · %s": "Podgrzewanie · %s",
   "Préchauffage jusqu'à l'ébullition, puis %s de cuisson": "Podgrzewanie do wrzenia, potem %s gotowania",
   "Préchauffer avant la cuisson vapeur (jusqu'à l'ébullition, 10 min au plus)": "Podgrzewaj przed gotowaniem na parze (do wrzenia, maks. 10 min)",
-  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "Jak w oryginalnej aplikacji, czas gotowania na parze zaczyna się dopiero, gdy woda się zagotuje: czasy w przepisach są do tego dostosowane. Podgrzewanie można pominąć w jego trakcie."
+  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "Jak w oryginalnej aplikacji, czas gotowania na parze zaczyna się dopiero, gdy woda się zagotuje: czasy w przepisach są do tego dostosowane. Podgrzewanie można pominąć w jego trakcie.",
+  "ADB par Wi-Fi": "ADB przez Wi-Fi",
+  "Activer ADB par Wi-Fi": "Włącz ADB przez Wi-Fi",
+  "Vérification…": "Sprawdzanie…",
+  "Activation en cours…": "Włączanie…",
+  "Désactivation en cours…": "Wyłączanie…",
+  "Activé · port %d": "Włączone · port %d",
+  "Activé": "Włączone",
+  "Désactivé": "Wyłączone",
+  "Adresse du robot": "Adres robota",
+  "Connectez le robot au Wi-Fi de la maison dans les Paramètres Android.": "Połącz robota z domową siecią Wi-Fi w ustawieniach Androida.",
+  "Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.": "Domyślnie wyłączone, także po każdym ponownym uruchomieniu robota. Połączyć się mogą tylko komputery, których klucz ADB jest zapisany w robocie.",
+  "ADB par Wi-Fi n'a pas pu être activé.": "Nie udało się włączyć ADB przez Wi-Fi.",
+  "ADB par Wi-Fi n'a pas pu être coupé.": "Nie udało się wyłączyć ADB przez Wi-Fi."
 }

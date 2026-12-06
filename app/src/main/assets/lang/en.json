@@ -1077,5 +1077,18 @@
   "Préchauffage · %s": "Preheating · %s",
   "Préchauffage jusqu'à l'ébullition, puis %s de cuisson": "Preheating until boiling, then %s of cooking",
   "Préchauffer avant la cuisson vapeur (jusqu'à l'ébullition, 10 min au plus)": "Preheat before steaming (until boiling, 10 min at most)",
-  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "As in the original app, the steaming time only starts once the water boils: recipe durations are written for that. The preheat can be skipped while it heats."
+  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "As in the original app, the steaming time only starts once the water boils: recipe durations are written for that. The preheat can be skipped while it heats.",
+  "ADB par Wi-Fi": "ADB over Wi-Fi",
+  "Activer ADB par Wi-Fi": "Turn on ADB over Wi-Fi",
+  "Vérification…": "Checking…",
+  "Activation en cours…": "Turning on…",
+  "Désactivation en cours…": "Turning off…",
+  "Activé · port %d": "On · port %d",
+  "Activé": "On",
+  "Désactivé": "Off",
+  "Adresse du robot": "Robot address",
+  "Connectez le robot au Wi-Fi de la maison dans les Paramètres Android.": "Connect the robot to your home Wi-Fi in Android settings.",
+  "Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.": "Off by default and after every restart of the robot. Only computers whose ADB key is saved on the robot can connect.",
+  "ADB par Wi-Fi n'a pas pu être activé.": "ADB over Wi-Fi could not be turned on.",
+  "ADB par Wi-Fi n'a pas pu être coupé.": "ADB over Wi-Fi could not be turned off."
 }
