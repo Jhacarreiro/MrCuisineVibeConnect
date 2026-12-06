@@ -151,7 +151,8 @@ distributions pas encore essayées.
 - **Interface sombre, bleu nuit**, pensée pour l'écran 7" et le bouton rotatif du robot, fluide sur sa
   tablette d'origine (1 Go de RAM, Android 6) : pas de bibliothèque lourde, images
   sous-échantillonnées, vues recyclées. Dix couleurs d'accent, une roue des couleurs pour toute autre
-  couleur lisible, et un thème clair dans *Réglages › Écran*.
+  couleur lisible, et des thèmes dans *Réglages › Écran* : Toque d'origine (bleu nuit), Clair, Sombre uni,
+  Noël, et Classique doux (boutons en relief, comme l'appli d'origine).
 - **Une appli, plusieurs robots** : chaque robot a sa fiche (port, protocole, programmes,
   températures) et ne montre que les programmes et les recettes qu'il sait faire. Sur le **Smart** :
   cuisson manuelle avec ses 21 températures (40 °C compris), Pétrir, Vapeur, Rissoler, Turbo,
@@ -190,7 +191,10 @@ distributions pas encore essayées.
   passe directement d'une vitesse et d'une température à l'autre, sans s'arrêter. Les étapes du
   site en **montée progressive de vitesse** (« ramp ») deviennent une étape machine par palier.
   Une recette en cours s'affiche sur l'accueil et peut y être **abandonnée** (✕), sauf pendant un
-  programme.
+  programme. Chaque étape a un bouton **Cuisson manuelle** (pour une étape sans réglage reconnu) : le
+  retour ramène à la même étape. Un appui sur la photo d'une recette l'affiche en grand. Dans la liste
+  des recettes, la molette fait d'abord défiler ; un appui encadre une recette, un appui long revient
+  au défilement.
 - **Notes et quantités personnelles** : une note libre sur chaque recette, et un appui sur la
   quantité d'un ingrédient la change (1000 g d'eau → 800 g) ; les pesées et les mentions des étapes
   qui l'utilisent suivent en proportion (pavé numérique, fractions comprises). Favoris, notes et quantités corrigées suivent la recette
@@ -218,7 +222,15 @@ distributions pas encore essayées.
 - **Cuisson manuelle**, programmes **Pétrir / Vapeur / Rissoler / Nettoyage**, **Turbo**, **balance**.
   Nettoyage : 1 L d'eau chaude et une goutte de liquide vaisselle, vitesse de 4 à 10, sans chauffe.
   La cuisson manuelle peut aussi **chauffer sans mélanger** : avec une température réglée (120 °C
-  au plus), la vitesse descend jusqu'à 0.
+  au plus), la vitesse descend jusqu'à 0. Le pas de la durée à la molette suit Toque (5 s, 30 s,
+  1 min), l'appli d'origine (1 s, 10 s, 30 s, 1 min) ou un pas fin (*Réglages › Molette et sons › Pas
+  de la durée*). Toque peut ouvrir directement sur la cuisson manuelle, comme l'appli d'origine
+  (*Réglages › Écran › Démarrage*), qui a un bouton Balance ; après une cuisson, OK peut remettre le
+  réglage d'ouverture (*Réglages › Cuisson › Cuisson manuelle*, coupé par défaut). Sur le Connect, **la
+  vapeur commence par un préchauffage**, comme l'appli d'origine : son temps ne compte qu'une fois
+  l'eau à ébullition (95 °C mesurés, 10 min au plus), la température du bol s'affiche en attendant, et
+  le préchauffage peut être passé (*Passer le préchauffage*) ou coupé (*Réglages › Cuisson*). L'écran
+  Programmes montre les programmes choisis, dans votre ordre (▲ ▼, *Réglages › Cuisson › Programmes*).
 - **Hors ligne** : tout fonctionne sans réseau (plus de « serveur injoignable » au démarrage).
 - **Heure toujours juste** : le fuseau horaire est trouvé d'après la connexion Internet et l'heure
   vient du réseau (le robot n'a pas de pile d'horloge). Juste après l'allumage, l'horloge est réglée
@@ -379,18 +391,21 @@ déjà enregistrés pour git).
 - Mode téléchargement MediaTek sous macOS : [mtkclient](https://github.com/bkerler/mtkclient) (GPLv3, téléchargé par `prepare`, non inclus ; `prepare` applique `tools/setup/mtkclient-macos-serial.patch`).
 - Contributions : @pierok13 (veille, notes et quantités, paliers, sons, récentes, certificats Android 6,
   capteur du bol), @lucasbraud, @OUTSIDE2k8 (traduction espagnole), @Locodice67 (traduction allemande, heure au démarrage,
-  script d'installation), @baptiste-gislot, @florentdestremau (bouton rotatif), @maximehuran (lumière
+  script d'installation, ouverture sur la cuisson manuelle, root à chaque démarrage), @baptiste-gislot, @florentdestremau (bouton rotatif), @maximehuran (lumière
   du bouton en veille), @badrbelhaj1 (Toque Compagnon, l'appli téléphone et sa partie robot,
   Magisk au redémarrage, TWRP du SKMC 1100 A1, chauffe sans mélange, menu des réglages, filtres et
   tri des recettes, liste des recettes prête en une seconde, minuteurs, roue des couleurs, couleurs
   de la molette, écran de démarrage, vérification rapide du port série, contrôles d'installation,
-  corrections d'interface), @meuca1 (traduction catalane), @Flav974 (portage du Smart :
+  corrections d'interface, extinction totale dite aux téléphones), @meuca1 (traduction catalane), @Flav974 (portage du Smart :
   protocole, programmes, captures), @Tidusneo24150 (Camybrith Cooking : plages de température et
   modes des recettes du Smart, relecture sur un vrai Smart), @pierrearnou (couleurs d'accent,
   interrupteurs), @oscarsanchezdm (langue des recettes, thème clair), @phanex (ukrainien, recherche
-  dans tous les alphabets, stabilité de la balance, historique des pesées), @McSoda (essais sur robot
+  dans tous les alphabets, stabilité de la balance, historique des pesées, boutons des étapes, molette dans la liste des recettes), @McSoda (essais sur robot
   et corrections, chien de garde de la boucle moteur), @julienperrault et @flexbox (scripts
-  d'installation macOS, correctifs série mtkclient et flash depuis TWRP), et
+  d'installation macOS, correctifs série mtkclient et flash depuis TWRP ; ADB par Wi-Fi par @julienperrault),
+  @thomasbonr (préchauffage de la vapeur), @captn3m0du74 (température du bol pendant le préchauffage),
+  @Jhacarreiro (envoi de recette sans surveillance), @dadoux63 (pas de la durée), @jer602160 (photo de
+  recette en grand), @djspoko (ordre des programmes), @ltorrecilla (thèmes), et
   tous ceux qui ont testé leur robot et signalé des bugs.
 
 Licence MIT. Ce dépôt ne contient aucune recette, image ni code de Lidl : chaque robot télécharge
