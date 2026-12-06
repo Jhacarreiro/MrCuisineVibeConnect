@@ -954,7 +954,7 @@
   "Délier le serveur Mealie ?": "Desassociar o servidor Mealie?",
   "Les recettes Mealie partent du robot ; elles restent sur votre serveur. Vos versions dans Mes recettes restent.": "As receitas Mealie são retiradas do robot e continuam no servidor. As suas versões ficam em As minhas receitas.",
   "Serveur Mealie délié": "Servidor Mealie desassociado",
-  "Adresse illisible : par exemple http://192.168.1.20:9000": "Endereço inválido. Exemplo: http://192.0.2.20:9000",
+  "Adresse illisible : par exemple http://192.168.1.20:9000": "Endereço inválido. Exemplo: http://mealie.local:9000",
   "Serveur Mealie injoignable : vérifiez l'adresse et le Wi-Fi.": "Servidor Mealie inacessível. Verifique o endereço e o Wi-Fi.",
   "Mealie : erreur (%s)": "Mealie: erro (%s)",
   "Toutes les recettes de votre serveur arrivent sur le robot, en lecture seule. Le robot et le serveur doivent être sur le même réseau, ou le serveur joignable depuis Internet.": "Todas as receitas do servidor chegam ao robot em modo só de leitura. O robot e o servidor devem estar na mesma rede, ou o servidor deve estar acessível pela Internet.",
