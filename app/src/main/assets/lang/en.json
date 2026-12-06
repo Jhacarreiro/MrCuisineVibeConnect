@@ -954,7 +954,7 @@
   "Délier le serveur Mealie ?": "Unlink the Mealie server?",
   "Les recettes Mealie partent du robot ; elles restent sur votre serveur. Vos versions dans Mes recettes restent.": "Mealie recipes are removed from the robot; they stay on your server. Your versions in My recipes are kept.",
   "Serveur Mealie délié": "Mealie server unlinked",
-  "Adresse illisible : par exemple http://192.168.1.20:9000": "Unreadable address: for example http://192.168.1.20:9000",
+  "Adresse illisible : par exemple http://192.0.2.20:9000": "Unreadable address: for example http://192.0.2.20:9000",
   "Serveur Mealie injoignable : vérifiez l'adresse et le Wi-Fi.": "Mealie server unreachable: check the address and the Wi-Fi.",
   "Mealie : erreur (%s)": "Mealie: error (%s)",
   "Toutes les recettes de votre serveur arrivent sur le robot, en lecture seule. Le robot et le serveur doivent être sur le même réseau, ou le serveur joignable depuis Internet.": "All the recipes on your server arrive on the robot, read-only. The robot and the server must be on the same network, or the server reachable from the Internet.",

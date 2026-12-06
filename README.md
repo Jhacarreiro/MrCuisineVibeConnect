@@ -38,7 +38,7 @@ robot without sending anything to its motor base and asks you to confirm it.
 > risk and follow the first-run procedure.
 >
 > The interface is available in **English**, **French**, **German**, **Spanish**, **Catalan**,
-> **Polish** and **Ukrainian** (*Settings › Language and time*), and other languages can be added with a single file
+> **Polish**, **Ukrainian** and **Portuguese (Portugal)** (*Settings › Language and time*), and other languages can be added with a single file
 > (see below).
 
 ## Community site: [toqueapp.org](https://toqueapp.org)

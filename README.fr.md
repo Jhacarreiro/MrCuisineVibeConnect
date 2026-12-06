@@ -38,7 +38,7 @@ robot sans rien envoyer à sa base moteur et demande de le confirmer.
 > À utiliser à vos risques, en suivant la procédure de premier essai.
 >
 > L'interface existe en **français**, **anglais**, **allemand**, **espagnol**, **catalan**,
-> **polonais** et **ukrainien** (*Réglages › Langue et heure*).
+> **polonais**, **ukrainien** et **portugais (Portugal)** (*Réglages › Langue et heure*).
 
 ## Le site communautaire : [toqueapp.org](https://toqueapp.org)
 
