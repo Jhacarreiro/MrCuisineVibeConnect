@@ -46,17 +46,19 @@ object I18n {
         current = find(current.code) ?: FRENCH
     }
 
-    fun find(code: String?): Language? {
+    fun find(code: String?): Language? = find(code, languages)
+
+    private fun find(code: String?, candidates: List<Language>): Language? {
         if (code.isNullOrBlank()) return null
         val c = code.lowercase(Locale.ROOT)
-        return languages.firstOrNull { it.code.lowercase(Locale.ROOT) == c }
-            ?: languages.firstOrNull { it.code.lowercase(Locale.ROOT).substringBefore('-') == c.substringBefore('-') }
+        return candidates.firstOrNull { it.code.lowercase(Locale.ROOT) == c }
+            ?: candidates.firstOrNull { it.code.lowercase(Locale.ROOT).substringBefore('-') == c.substringBefore('-') }
     }
 
     /** Langue effective d'après le réglage (« auto » ou un code) et la langue du système. */
-    fun resolve(setting: String?, systemLanguage: String): Language =
-        if (setting.isNullOrBlank() || setting == AUTO) find(systemLanguage) ?: find("en") ?: FRENCH
-        else find(setting) ?: FRENCH
+    fun resolve(setting: String?, systemLanguage: String, candidates: List<Language> = languages): Language =
+        if (setting.isNullOrBlank() || setting == AUTO) find(systemLanguage, candidates) ?: find("en", candidates) ?: FRENCH
+        else find(setting, candidates) ?: FRENCH
 
     fun select(code: String?) {
         current = find(code) ?: FRENCH

@@ -25,20 +25,20 @@ class LanguageFilesTest {
 
     @Test fun automaticKeepsUsingAnInstalledPortuguesePack() {
         val dir = checkNotNull(app.getExternalFilesDir("lang"))
-        val brazil = File(dir, "pt-BR.json")
+        val custom = File(dir, "pt-alt.json")
         val portugal = File(dir, "pt-pt.json")
         try {
-            brazil.writeText("""{"_name":"Português do Brasil"}""")
+            custom.writeText("""{"_name":"Português alternativo"}""")
             LanguageFiles.install(app, app.log)
-            assertEquals("pt-BR", LanguageFiles.resolve(I18n.AUTO, "pt").code)
+            assertEquals("pt-alt", LanguageFiles.resolve(I18n.AUTO, "pt").code)
 
             portugal.writeText("""{"_name":"Português personalizado"}""")
             LanguageFiles.install(app, app.log)
-            assertEquals("pt-BR", LanguageFiles.resolve(I18n.AUTO, "pt").code)
+            assertEquals("pt-alt", LanguageFiles.resolve(I18n.AUTO, "pt").code)
             I18n.select(LanguageFiles.resolve("pt-PT", "pt").code)
             assertEquals("Português personalizado", I18n.current.name)
         } finally {
-            brazil.delete()
+            custom.delete()
             portugal.delete()
             LanguageFiles.install(app, app.log)
         }

@@ -26,12 +26,11 @@ object LanguageFiles {
 
     fun resolve(setting: String, systemLanguage: String = Locale.getDefault().language): Language {
         if (setting == BUNDLED_PORTUGUESE) return I18n.resolve(PORTUGUESE, systemLanguage)
-        val language = I18n.resolve(setting, systemLanguage)
-        if (language.code != PORTUGUESE || customPortuguese) return language
 
-        // Only a new selection of the built-in pack should switch the automatic Lidl catalogue.
-        return I18n.languages.firstOrNull { it.locale.language == "pt" && it.code != PORTUGUESE }
-            ?: if (setting.isBlank() || setting == I18n.AUTO) I18n.resolve(I18n.AUTO, "en") else I18n.FRENCH
+        // Keep existing language resolution and exclude only the new built-in pack until chosen.
+        val languages = I18n.languages
+        val candidates = if (customPortuguese) languages else languages.filterNot { it.code == PORTUGUESE }
+        return I18n.resolve(setting, systemLanguage, candidates)
     }
 
     fun install(context: Context, log: Logbook) {
