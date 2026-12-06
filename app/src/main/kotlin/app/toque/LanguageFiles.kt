@@ -13,15 +13,25 @@ import java.util.Locale
  */
 object LanguageFiles {
     private const val PORTUGUESE = "pt-PT"
+    private const val BUNDLED_PORTUGUESE = "builtin:pt-PT"
     private var customPortuguese = false
 
-    fun resolve(setting: String, systemLanguage: String = Locale.getDefault().language): Language {
-        val language = I18n.resolve(setting, systemLanguage)
-        if (setting != I18n.AUTO || language.code != PORTUGUESE || customPortuguese) return language
+    fun options(): List<Pair<String, String>> = I18n.languages.map {
+        val value = if (it.code == PORTUGUESE && !customPortuguese) BUNDLED_PORTUGUESE else it.code
+        value to it.name
+    }
 
-        // Keep the new built-in pack opt-in: automatic UI changes also switch the Lidl catalogue.
+    fun selectedOption(setting: String): String =
+        if (setting == BUNDLED_PORTUGUESE && customPortuguese) resolve(setting).code else setting
+
+    fun resolve(setting: String, systemLanguage: String = Locale.getDefault().language): Language {
+        if (setting == BUNDLED_PORTUGUESE) return I18n.resolve(PORTUGUESE, systemLanguage)
+        val language = I18n.resolve(setting, systemLanguage)
+        if (language.code != PORTUGUESE || customPortuguese) return language
+
+        // Only a new selection of the built-in pack should switch the automatic Lidl catalogue.
         return I18n.languages.firstOrNull { it.locale.language == "pt" && it.code != PORTUGUESE }
-            ?: I18n.resolve(I18n.AUTO, "en")
+            ?: if (setting == I18n.AUTO) I18n.resolve(I18n.AUTO, "en") else I18n.FRENCH
     }
 
     fun install(context: Context, log: Logbook) {
@@ -39,7 +49,10 @@ object LanguageFiles {
         for (f in dir?.listFiles().orEmpty().sortedBy { it.name }) {
             if (!f.name.endsWith(".json")) continue
             val language = read(f.name, log) { f.readText() } ?: continue
-            if (language.code == PORTUGUESE) customPortuguese = true
+            if (language.code.equals(PORTUGUESE, ignoreCase = true)) {
+                customPortuguese = true
+                found.removeAll { it.code.equals(PORTUGUESE, ignoreCase = true) }
+            }
             found += language
         }
         I18n.install(found)

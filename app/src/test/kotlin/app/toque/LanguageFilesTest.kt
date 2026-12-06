@@ -16,13 +16,16 @@ class LanguageFilesTest {
 
     @Test fun bundledPortugueseIsOptInSoAutomaticKeepsTheExistingCatalogueLanguage() {
         assertEquals("en", LanguageFiles.resolve(I18n.AUTO, "pt").code)
-        assertEquals("pt-PT", LanguageFiles.resolve("pt-PT", "pt-PT").code)
+        assertEquals("fr", LanguageFiles.resolve("pt-BR", "pt").code)
+        assertEquals("fr", LanguageFiles.resolve("pt-PT", "pt").code)
+        val portuguese = LanguageFiles.options().single { it.second == "Português (Portugal)" }.first
+        assertEquals("pt-PT", LanguageFiles.resolve(portuguese, "pt").code)
     }
 
     @Test fun automaticKeepsUsingAnInstalledPortuguesePack() {
         val dir = checkNotNull(app.getExternalFilesDir("lang"))
         val brazil = File(dir, "pt-BR.json")
-        val portugal = File(dir, "pt-PT.json")
+        val portugal = File(dir, "pt-pt.json")
         try {
             brazil.writeText("""{"_name":"Português do Brasil"}""")
             LanguageFiles.install(app, app.log)
@@ -31,7 +34,8 @@ class LanguageFilesTest {
             portugal.writeText("""{"_name":"Português personalizado"}""")
             LanguageFiles.install(app, app.log)
             assertEquals("pt-BR", LanguageFiles.resolve(I18n.AUTO, "pt").code)
-            assertEquals("Português personalizado", LanguageFiles.resolve("pt-PT", "pt").name)
+            I18n.select(LanguageFiles.resolve("pt-PT", "pt").code)
+            assertEquals("Português personalizado", I18n.current.name)
         } finally {
             brazil.delete()
             portugal.delete()
