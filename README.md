@@ -241,6 +241,23 @@ distributions not tested yet.
   says so when it starts or wakes from standby (at most every few hours, never during a program);
   "Later" waits until the next day.
 
+## Network: what Toque contacts
+
+Toque works without the Internet: manual cooking, programs and the recipes already on the robot need
+nothing. For a robot on a restricted network (#59), these are the addresses it contacts and what stops
+if you block them. The phones (Toque Compagnon) only use the local network: port 8088, and mDNS
+`_toque._tcp` to find the robot.
+
+| Address | What for | If blocked |
+|---|---|---|
+| `mc-api.tecpal.com` | Lidl recipes (catalogue, night sync) | No new Lidl recipes; those already on the robot stay |
+| `mc-web-content-cdn.tecpal.com` (served by `mc-recipe-prod.b-cdn.net`, whose addresses change at almost every DNS lookup) | Photos of the Lidl recipes | Recipes without photos |
+| `toqueapp.org`, `www.toqueapp.org` | Community recipes, linking a toqueapp.org account, favourites | No community recipes, no account |
+| `api.github.com`, `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com` | Updates (*Settings › Updates*) | No update offered; install a new version from a PC |
+| `ipwho.is`, `get.geojs.io`, `ipapi.co`, `ip-api.com` (tried in turn) | Automatic time zone, from the Internet address | Choose the time zone by hand (*Settings › Language and time*): Toque then contacts none of them |
+| Android's time server (NTP), then `connectivitycheck.gstatic.com` and `ip-api.com` over plain HTTP | The clock: the robot has no clock battery and starts in 2010; until the clock is right, HTTPS addresses are refused | Point Android to a time server you allow: `adb shell settings put global ntp_server <your router>`, then restart the robot |
+| Your Mealie server, if you set one | Mealie recipes | No Mealie recipes |
+
 ## Safety: what changes compared to the stock app
 
 All original limits are kept (speed 3 max when heating and in reverse, maximum durations,
