@@ -954,7 +954,7 @@
   "Délier le serveur Mealie ?": "Відключити сервер Mealie?",
   "Les recettes Mealie partent du robot ; elles restent sur votre serveur. Vos versions dans Mes recettes restent.": "Рецепти Mealie буде прибрано з робота; на вашому сервері вони залишаться. Ваші версії в «Мої рецепти» збережуться.",
   "Serveur Mealie délié": "Сервер Mealie відключено",
-  "Adresse illisible : par exemple http://192.0.2.20:9000": "Неправильна адреса: наприклад http://192.0.2.20:9000",
+  "Adresse illisible : par exemple http://192.168.1.20:9000": "Неправильна адреса: наприклад http://192.168.1.20:9000",
   "Serveur Mealie injoignable : vérifiez l'adresse et le Wi-Fi.": "Сервер Mealie недоступний: перевірте адресу та Wi-Fi.",
   "Mealie : erreur (%s)": "Mealie: помилка (%s)",
   "Toutes les recettes de votre serveur arrivent sur le robot, en lecture seule. Le robot et le serveur doivent être sur le même réseau, ou le serveur joignable depuis Internet.": "Усі рецепти вашого сервера надходять на робот лише для читання. Робот і сервер мають бути в одній мережі, або сервер має бути доступний з Інтернету.",

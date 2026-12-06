@@ -78,7 +78,7 @@ class MealieAccount(private val app: ToqueApp) {
     private fun link(url: String, done: (String?) -> Unit, token: (String) -> Pair<String, Long>) {
         exec.execute {
             val base = MealieClient.normalize(url)
-            val error = if (base == null) tr("Adresse illisible : par exemple http://192.0.2.20:9000") else try {
+            val error = if (base == null) tr("Adresse illisible : par exemple http://192.168.1.20:9000") else try {
                 MealieClient(base, "", transport).version()
                 val (t, id) = token(base)
                 // Le jeton doit ouvrir la liste des recettes avant d'être gardé.

@@ -954,7 +954,7 @@
   "Délier le serveur Mealie ?": "Mealie-Server trennen?",
   "Les recettes Mealie partent du robot ; elles restent sur votre serveur. Vos versions dans Mes recettes restent.": "Die Mealie-Rezepte werden vom Roboter entfernt; auf Ihrem Server bleiben sie. Ihre Versionen in Meine Rezepte bleiben erhalten.",
   "Serveur Mealie délié": "Mealie-Server getrennt",
-  "Adresse illisible : par exemple http://192.0.2.20:9000": "Ungültige Adresse: zum Beispiel http://192.0.2.20:9000",
+  "Adresse illisible : par exemple http://192.168.1.20:9000": "Ungültige Adresse: zum Beispiel http://192.168.1.20:9000",
   "Serveur Mealie injoignable : vérifiez l'adresse et le Wi-Fi.": "Mealie-Server nicht erreichbar: Adresse und WLAN prüfen.",
   "Mealie : erreur (%s)": "Mealie: Fehler (%s)",
   "Toutes les recettes de votre serveur arrivent sur le robot, en lecture seule. Le robot et le serveur doivent être sur le même réseau, ou le serveur joignable depuis Internet.": "Alle Rezepte Ihres Servers kommen schreibgeschützt auf den Roboter. Roboter und Server müssen im selben Netzwerk sein, oder der Server aus dem Internet erreichbar.",

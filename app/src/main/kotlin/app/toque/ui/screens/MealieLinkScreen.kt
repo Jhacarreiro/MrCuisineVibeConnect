@@ -44,7 +44,7 @@ class MealieLinkScreen(a: MainActivity) : Screen(a) {
         col.addView(intro, Ui.lp(b = 12))
         urlLabel = Ui.text(c, tr("Adresse du serveur"), 18f, Ui.TEXT, Ui.MEDIUM)
         col.addView(urlLabel)
-        url = field(a.prefs.mealieUrl, "http://192.0.2.20:9000", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI).apply {
+        url = field(a.prefs.mealieUrl, "http://192.168.1.20:9000", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI).apply {
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_ACTION_NEXT
             setOnFocusChangeListener { _, has -> if (has && a.keyboardHeight > 0) Ui.revealInScroll(scroll, urlLabel, this) }
         }
