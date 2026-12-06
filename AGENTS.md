@@ -121,7 +121,7 @@ A log is kept in `C:\Toque\setup-log.txt`, state in `C:\Toque\state.json`.
 | 7 | `android` | agent + person | Checks Magisk, installs its app; the person taps **Grant** on the robot once. Reads `boot` and `recovery` back and stops if they are not what `flash-root` wrote. |
 | 8 | `install` | agent | Installs Toque and checks that the file on the robot is the one sent, allows it in Magisk, installs the boot script, starts it. |
 | 9 | first run | person | *Which robot is this?*: **Monsieur Cuisine Connect**. Empty bowl: Settings › Advanced › Machine › Real machine › Apply (in demo mode a dot marks *Advanced* in the menu on the left of Settings). Success: badge **not** in demo mode **and** journal line showing the real link, e.g. `liaison ouverte : Base moteur (/dev/ttyMT…)`; then manual cooking 10 s speed 2. |
-| 10 | `wifi` | agent | ADB over Wi-Fi (port 5555), so the cable can go and the cover go back on. |
+| 10 | `wifi` | agent | ADB over Wi-Fi (port 5555), so the cable can go and the cover go back on. Toque turns it off at every restart: after one, *Settings › Advanced › ADB over Wi-Fi* on the robot turns it on again. |
 | 11 | `cleanup` | agent + person | Removes the MediaTek driver; the person can turn memory integrity back on. |
 
 Then: Toque › Settings › Recipes › Lidl › **Sync** (about 15 minutes the first time). The recipe count
