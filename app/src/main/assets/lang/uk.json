@@ -1088,5 +1088,8 @@
   "Connectez le robot au Wi-Fi de la maison dans les Paramètres Android.": "Підключіть робота до домашньої мережі Wi-Fi у налаштуваннях Android.",
   "Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.": "Вимкнено за замовчуванням і після кожного перезапуску робота. Під'єднатися можуть лише комп'ютери, ключ ADB яких збережено на цьому роботі.",
   "ADB par Wi-Fi n'a pas pu être activé.": "Не вдалося увімкнути ADB через Wi-Fi.",
-  "ADB par Wi-Fi n'a pas pu être coupé.": "Не вдалося вимкнути ADB через Wi-Fi."
+  "ADB par Wi-Fi n'a pas pu être coupé.": "Не вдалося вимкнути ADB через Wi-Fi.",
+  "Monter %s": "Перемістити вгору: %s",
+  "Descendre %s": "Перемістити вниз: %s",
+  "Ordre par défaut": "Порядок за замовчуванням"
 }
