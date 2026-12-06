@@ -304,7 +304,7 @@ class ManualScreen(
         showRing(s)
         weight.text = if (s.hasSample) tr("Balance : %d g", s.weightG) else tr("Base non connectée")
         if (onPick != null) return
-        val ended = s.kind?.name == "MANUAL" && s.state == JobState.FINISHED
+        val ended = s.kind?.name == "MANUAL" && (s.state == JobState.FINISHED || s.state == JobState.ABORTED)
         if (wasEnded && s.kind == null) {
             if (a.prefs.resetManualAfterCook) {
                 set = initialSet.copy(limits = manualLimits)
@@ -366,8 +366,11 @@ class ManualScreen(
     override fun onKnobPress(): Boolean {
         if (onPick != null) { start(); return true }
         val s = a.snapshot
-        when {
-            s.state == JobState.RUNNING -> a.machine.pause { a.refusal(it) }
+        when (s.state) {
+            JobState.RUNNING -> a.machine.pause { a.refusal(it) }
+            // Le bouton OK du robot efface un programme terminé ou arrêté ; le reset du réglage
+            // se fait ensuite sur l'instantané sans programme (voir onSnapshot).
+            JobState.FINISHED, JobState.ABORTED -> a.machine.clearFinished()
             else -> start()
         }
         return true
