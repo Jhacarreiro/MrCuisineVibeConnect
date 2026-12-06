@@ -121,6 +121,8 @@ class Prefs(context: Context) {
     var chainSteps: Boolean by boolPref("chainSteps", true)
     /** Pas de la durée en cuisson manuelle : code de [app.toque.core.machine.DurationSteps] (toque, original, fine). */
     var durationSteps: String by stringPref("durationSteps", "toque")
+    /** Vapeur (Connect) : préchauffer jusqu'à l'ébullition (10 min au plus) avant de décompter la cuisson. */
+    var steamPreheat: Boolean by boolPref("steamPreheat", true)
     /** Programmes masqués de l'écran Programmes (noms de [app.toque.core.robot.Feature]), d'après #130. */
     var hiddenPrograms: Set<String> by stringSetPref("hiddenPrograms")
     var sound: Boolean by boolPref("sound", true)
