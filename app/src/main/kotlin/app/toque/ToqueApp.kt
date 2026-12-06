@@ -11,6 +11,7 @@ import app.toque.companion.RobotCompanion
 import app.toque.core.i18n.I18n
 import app.toque.core.robot.RobotProfiles
 import app.toque.machine.MachineClient
+import app.toque.recipes.OnlineSync
 import app.toque.recipes.RecipeRepo
 import app.toque.ui.MainActivity
 import java.util.Locale
@@ -48,6 +49,7 @@ open class ToqueApp : Application() {
             log.write("tls", "racines supplémentaires non chargées : $e")
         }
         if (!isMainProcess()) return
+        OnlineSync(this, prefs, recipes, log).preserveCatalogueForAutomaticPortugueseUi(I18n.code)
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {

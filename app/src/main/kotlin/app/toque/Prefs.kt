@@ -258,6 +258,15 @@ class Prefs(context: Context) {
      */
     var recipeLanguage: String by stringPref("recipeLanguage", "auto")
 
+    internal val portugueseCatalogueChecked: Boolean get() = p.getBoolean("portugueseCatalogueChecked", false)
+
+    internal fun keepExistingCatalogueLanguage(language: String?) {
+        p.edit().apply {
+            if (language != null) putString("recipeLanguage", language)
+            putBoolean("portugueseCatalogueChecked", true)
+        }.apply()
+    }
+
     // ------------------------------------------------------------------ toqueapp.org
 
     /** Clé de ce robot sur toqueapp.org (vide : pas relié à un compte). Jamais affichée. */

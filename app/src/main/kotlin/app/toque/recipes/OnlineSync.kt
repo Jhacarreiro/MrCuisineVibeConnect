@@ -314,6 +314,18 @@ class OnlineSync(private val context: Context, private val prefs: Prefs, private
         }
     }
 
+    /** Adding a UI locale must not silently replace an existing automatic Lidl catalogue. */
+    internal fun preserveCatalogueForAutomaticPortugueseUi(uiLanguage: String) {
+        if (uiLanguage != "pt-PT" || prefs.language != I18n.AUTO || prefs.portugueseCatalogueChecked) return
+        val language = if (prefs.recipeLanguage == "auto") {
+            val existing = readIndex()
+            existing.language.substringBefore('|').takeIf {
+                it in McOnline.RECIPE_LANGUAGES && it != "auto" && it != uiLanguage && existing.recipes.isNotEmpty()
+            }
+        } else null
+        prefs.keepExistingCatalogueLanguage(language)
+    }
+
     private class Index(val language: String, val parser: Int, val recipes: Map<String, String>)
 
     private fun readIndex(): Index = try {
