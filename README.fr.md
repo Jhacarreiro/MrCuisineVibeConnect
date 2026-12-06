@@ -311,6 +311,10 @@ En ligne de commande : `gradlew assembleDebug` (et `gradlew :core:test` pour les
 
 ## Ajouter une langue
 
+Sélectionnez **Português (Portugal)** dans *Réglages › Langue et heure*. Pour garder un
+catalogue Lidl lorsque vous changez la langue de l’interface, choisissez la langue des recettes
+dans *Réglages › Recettes › Lidl*.
+
 L'appli est écrite en français ; chaque autre langue est un fichier dans
 [`app/src/main/assets/lang/`](app/src/main/assets/lang) (`en.json` pour l'anglais).
 

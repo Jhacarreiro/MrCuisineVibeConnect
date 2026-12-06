@@ -11,10 +11,8 @@ import app.toque.companion.RobotCompanion
 import app.toque.core.i18n.I18n
 import app.toque.core.robot.RobotProfiles
 import app.toque.machine.MachineClient
-import app.toque.recipes.OnlineSync
 import app.toque.recipes.RecipeRepo
 import app.toque.ui.MainActivity
-import java.util.Locale
 import javax.net.ssl.HttpsURLConnection
 
 open class ToqueApp : Application() {
@@ -37,7 +35,7 @@ open class ToqueApp : Application() {
         prefs = Prefs(this)
         log = Logbook(this)
         LanguageFiles.install(this, log)
-        I18n.select(I18n.resolve(prefs.language, Locale.getDefault().language).code)
+        I18n.select(LanguageFiles.resolve(prefs.language).code)
         app.toque.ui.Ui.setTheme(prefs.lightTheme)
         app.toque.ui.Ui.setAccent(prefs.accentColor)
         // Robot choisi : lu par le cœur (recettes, réglages proposés), dans les deux processus.
@@ -49,7 +47,6 @@ open class ToqueApp : Application() {
             log.write("tls", "racines supplémentaires non chargées : $e")
         }
         if (!isMainProcess()) return
-        OnlineSync(this, prefs, recipes, log).preserveCatalogueForAutomaticPortugueseUi(I18n.code)
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
