@@ -335,9 +335,13 @@ class RecipesScreen(
         }
         // Pastilles ajoutées ou retirées (catalogue chargé) : le cadre repart de zéro ; sinon il reste sur la sienne.
         if (chips.childCount != before && knob.index >= 0) knob.reset()
-        else if (knob.shown && knob.index < chips.childCount) KnobFocus.frame(chips.getChildAt(knob.index), true, 40f)
+        else if (knob.shown && knob.index < chips.childCount) KnobFocus.frame(chips.getChildAt(knob.index), true, 40f, chipLit(knob.index))
         refreshSort()
     }
+
+    /** La pastille n° [i] est allumée (fond de la couleur d'accent). */
+    private fun chipLit(i: Int): Boolean =
+        selection.chips(a.app.recipes.index).getOrNull(i)?.let { selection.isOn(it) } == true
 
     /** Une pastille allumée hors de vue (catégorie gardée de la dernière fois) est amenée à l'écran. */
     private fun showLitChip() {
@@ -530,7 +534,7 @@ class RecipesScreen(
             when {
                 i < chipCount -> {
                     val chip = chips.getChildAt(i)
-                    KnobFocus.frame(chip, on, 40f)
+                    KnobFocus.frame(chip, on, 40f, chipLit(i))
                     if (on) showChip(chip)
                 }
                 i == sortSlot -> KnobFocus.frame(sortButton, on, 28f)
