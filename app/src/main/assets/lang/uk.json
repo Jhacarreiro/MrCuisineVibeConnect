@@ -1097,5 +1097,13 @@
   "Toque original": "Оригінальний Toque",
   "Clair": "Світла",
   "Sombre uni": "Плоска темна",
-  "Noël": "Різдво"
+  "Noël": "Різдво",
+  "Pas de préchauffage en cours": "Попереднє нагрівання не триває",
+  "Le robot ne peut pas passer le préchauffage": "Робот не може пропустити попереднє нагрівання",
+  "Passer le préchauffage": "Пропустити нагрівання",
+  "Préchauffage · %s": "Нагрівання · %s",
+  "Préchauffage jusqu'à l'ébullition, puis %s de cuisson": "Нагрівання до кипіння, потім %s приготування",
+  "Préchauffer avant la cuisson vapeur (jusqu'à l'ébullition, 10 min au plus)": "Нагрівати перед приготуванням на пару (до кипіння, щонайбільше 10 хв)",
+  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "Як і в штатному застосунку, час приготування на пару починається лише після закипання води: тривалість у рецептах розрахована саме на це. Нагрівання можна пропустити, поки воно триває.",
+  "Le robot est occupé ou une recette attend déjà": "Робот зайнятий або рецепт уже чекає"
 }

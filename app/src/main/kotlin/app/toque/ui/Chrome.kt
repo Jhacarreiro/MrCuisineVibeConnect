@@ -493,8 +493,9 @@ class MachineBar(private val a: MainActivity) : FrameLayout(a) {
         Ui.setText(label, s.jobLabel)
         Ui.setText(state, when (st) {
             JobState.STARTING -> if (s.elapsedMs == 0L) tr("Démarrage…") else tr("Reprise…")
-            // Vapeur : la durée affichée est celle de la cuisson qui suivra, elle ne décompte pas encore.
-            JobState.RUNNING -> if (s.preheating) tr("Préchauffage · %s", Ui.clock(s.preheatElapsedMs))
+            // Vapeur : la durée affichée est celle de la cuisson qui suivra, elle ne décompte pas encore ;
+            // le préchauffage montre où en est le bol (idée de #156, captn3m0du74).
+            JobState.RUNNING -> if (s.preheating) tr("Préchauffage · %s", s.bowlTempText(app.toque.core.robot.RobotProfiles.active.capabilities))
                 else if (s.waitingStop) tr("Changement de sens…") else if (s.phaseCount > 1) tr("En cours · phase %d/%d", s.phaseIndex + 1, s.phaseCount) else tr("En cours")
             JobState.STOPPING -> tr("Arrêt du moteur…")
             JobState.PAUSED -> when (s.pauseReason) {

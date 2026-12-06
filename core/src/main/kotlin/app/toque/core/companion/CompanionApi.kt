@@ -459,7 +459,7 @@ class CompanionApi(private val hub: CompanionHub) : HttpHandler {
         if (!validId(id)) return ApiError.response(400, "bad_request", "recipeId required")
         val rec = host.recipe(id) ?: return ApiError.response(404, "not_found", tr("Recette introuvable"))
         if (!hub.sendRecipe(phone, rec, onlyIfIdle))
-            return ApiError.response(409, "waiting_conflict", "The robot is busy or a recipe is already waiting")
+            return ApiError.response(409, "waiting_conflict", tr("Le robot est occupé ou une recette attend déjà"))
         return done()
     }
 

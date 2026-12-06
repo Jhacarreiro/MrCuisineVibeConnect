@@ -1097,5 +1097,13 @@
   "Toque original": "Toque Original",
   "Clair": "Hell",
   "Sombre uni": "Dunkel ohne Verlauf",
-  "Noël": "Weihnachten"
+  "Noël": "Weihnachten",
+  "Pas de préchauffage en cours": "Kein Vorheizen im Gange",
+  "Le robot ne peut pas passer le préchauffage": "Der Roboter kann das Vorheizen nicht überspringen",
+  "Passer le préchauffage": "Vorheizen überspringen",
+  "Préchauffage · %s": "Vorheizen · %s",
+  "Préchauffage jusqu'à l'ébullition, puis %s de cuisson": "Vorheizen bis zum Sieden, dann %s Garzeit",
+  "Préchauffer avant la cuisson vapeur (jusqu'à l'ébullition, 10 min au plus)": "Vor dem Dampfgaren vorheizen (bis zum Sieden, höchstens 10 Min.)",
+  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "Wie in der Original-App beginnt die Dampfgarzeit erst, wenn das Wasser siedet: Die Zeiten in den Rezepten sind dafür geschrieben. Das Vorheizen kann übersprungen werden, solange es heizt.",
+  "Le robot est occupé ou une recette attend déjà": "Der Roboter ist beschäftigt oder ein Rezept wartet bereits"
 }

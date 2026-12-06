@@ -1097,5 +1097,13 @@
   "Toque original": "Toque original",
   "Clair": "Claro",
   "Sombre uni": "Oscuro plano",
-  "Noël": "Navidad"
+  "Noël": "Navidad",
+  "Pas de préchauffage en cours": "No hay ningún precalentamiento en curso",
+  "Le robot ne peut pas passer le préchauffage": "El robot no puede saltarse el precalentamiento",
+  "Passer le préchauffage": "Saltar el precalentamiento",
+  "Préchauffage · %s": "Precalentando · %s",
+  "Préchauffage jusqu'à l'ébullition, puis %s de cuisson": "Precalentando hasta que hierva, luego %s de cocción",
+  "Préchauffer avant la cuisson vapeur (jusqu'à l'ébullition, 10 min au plus)": "Precalentar antes de cocinar al vapor (hasta que hierva, 10 min como máximo)",
+  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "Como en la app original, el tiempo de cocción al vapor solo empieza cuando el agua hierve: las duraciones de las recetas están pensadas para ello. El precalentamiento se puede saltar mientras calienta.",
+  "Le robot est occupé ou une recette attend déjà": "El robot está ocupado o ya hay una receta en espera"
 }

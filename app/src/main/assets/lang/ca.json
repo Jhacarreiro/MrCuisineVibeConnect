@@ -1097,5 +1097,13 @@
   "Toque original": "Toque original",
   "Clair": "Clar",
   "Sombre uni": "Fosc pla",
-  "Noël": "Nadal"
+  "Noël": "Nadal",
+  "Pas de préchauffage en cours": "No hi ha cap preescalfament en curs",
+  "Le robot ne peut pas passer le préchauffage": "El robot no pot saltar-se el preescalfament",
+  "Passer le préchauffage": "Salta el preescalfament",
+  "Préchauffage · %s": "Preescalfant · %s",
+  "Préchauffage jusqu'à l'ébullition, puis %s de cuisson": "Preescalfant fins que bulli, després %s de cocció",
+  "Préchauffer avant la cuisson vapeur (jusqu'à l'ébullition, 10 min au plus)": "Preescalfa abans de coure al vapor (fins que bulli, 10 min com a màxim)",
+  "Comme l'appli d'origine, le temps de cuisson vapeur ne commence qu'une fois l'eau à ébullition : les durées des recettes sont écrites pour cela. Le préchauffage peut être passé pendant qu'il chauffe.": "Com a l'aplicació original, el temps de cocció al vapor només comença quan l'aigua bull: les durades de les receptes estan pensades per a això. El preescalfament es pot saltar mentre escalfa.",
+  "Le robot est occupé ou une recette attend déjà": "El robot està ocupat o ja hi ha una recepta en espera"
 }
