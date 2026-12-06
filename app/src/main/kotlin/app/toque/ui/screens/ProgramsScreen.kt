@@ -315,7 +315,9 @@ class ProgramsScreen(a: MainActivity, openOnCleaning: Boolean = false) : Screen(
         return true
     }
 
-    fun onKnobDoubleClick(): Boolean {
+    override val wantsKnobLongPress: Boolean get() = true
+
+    override fun onKnobDoubleClick(): Boolean {
         if (!a.snapshot.busy) {
             selected = focusedIndex
             launchSelected()
@@ -324,7 +326,7 @@ class ProgramsScreen(a: MainActivity, openOnCleaning: Boolean = false) : Screen(
         return false
     }
 
-    fun onKnobLongPress(): Boolean {
+    override fun onKnobLongPress(): Boolean {
         if (editing) {
             editing = false
             refresh()

@@ -40,6 +40,13 @@ abstract class Screen(val a: MainActivity) {
     open fun ownsFinishSound(e: MachineEvent): Boolean = false
     open fun onKnob(delta: Int): Boolean = false
     open fun onKnobPress(): Boolean = false
+    /**
+     * L'écran se sert de l'appui long de la molette (500 ms) : son appui simple part alors au relâchement,
+     * et un double appui peut avoir un sens ([onKnobDoubleClick]). Programmes (#105), Recettes (#150).
+     */
+    open val wantsKnobLongPress: Boolean get() = false
+    open fun onKnobLongPress(): Boolean = false
+    open fun onKnobDoubleClick(): Boolean = false
     /** false : l'écran demande d'abord confirmation (modifications non enregistrées) et appelle [proceed] si on confirme. */
     open fun canLeave(proceed: () -> Unit): Boolean = true
     /** Empêche la mise en veille tant que cet écran est affiché (balance). */

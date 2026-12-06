@@ -502,6 +502,8 @@ class RecipesScreen(
         return true
     }
 
+    override val wantsKnobLongPress: Boolean get() = true
+
     override fun onKnobLongPress(): Boolean {
         if (!browsing && canScrollGrid()) {
             enterScroll()

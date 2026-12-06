@@ -105,8 +105,10 @@ class MainActivity : Activity() {
     private var lastKnobPressTime = 0L
     private val knobLongPressRunnable = Runnable {
         knobLongHandled = true
-        (current as? app.toque.ui.screens.ProgramsScreen)?.onKnobLongPress()
+        current?.onKnobLongPress()
     }
+    /** Appui de molette pris par une fenêtre (fermée à l'appui) : son relâchement ne va pas à l'écran dessous (#150). */
+    private var swallowKnobPress = false
     private lateinit var timerAlarm: TimerAlarm
     private var unsubscribeTimers: (() -> Unit)? = null
     private var activityStopped = false
@@ -678,16 +680,21 @@ class MainActivity : Activity() {
             val k = knobKind(event.keyCode)
             if (k != 0 && event.action == KeyEvent.ACTION_DOWN && !prefs.knobSetupDone) prefs.knobSetupDone = true
             val s = current
-            // Programmes (#105) : appui long = retour, double appui ; l'appui simple part au relâchement.
-            if (k == PRESS && s is app.toque.ui.screens.ProgramsScreen && currentFocus !is EditText) {
+            // Programmes (#105), Recettes (#150) : appui long, double appui ; l'appui simple part au relâchement.
+            if (k == PRESS && s != null && s.wantsKnobLongPress && currentFocus !is EditText) {
                 if (event.action == KeyEvent.ACTION_DOWN) {
                     if (event.repeatCount == 0) {
+                        swallowKnobPress = false
                         knobLongHandled = false
                         main.postDelayed(knobLongPressRunnable, 500L)
                     }
                     return true
                 } else if (event.action == KeyEvent.ACTION_UP) {
                     main.removeCallbacks(knobLongPressRunnable)
+                    if (swallowKnobPress) {
+                        swallowKnobPress = false
+                        return true
+                    }
                     if (!knobLongHandled) {
                         val now = android.os.SystemClock.uptimeMillis()
                         if (now - lastKnobPressTime < 350L && s.onKnobDoubleClick()) {

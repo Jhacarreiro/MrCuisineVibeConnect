@@ -338,8 +338,9 @@ object Ui {
     enum class Style { PRIMARY, SECONDARY, DANGER, GHOST, COOL }
 
     /** Bouton arrondi avec icône facultative. */
+    /** [padH] : marge intérieure à gauche et à droite, en dp (boutons serrés côte à côte, #147). */
     fun button(c: Context, label: String, style: Style = Style.SECONDARY, icon: Icon.Kind? = null,
-               height: Int = 64, textSize: Float = 20f, onClick: (View) -> Unit): LinearLayout {
+               height: Int = 64, textSize: Float = 20f, padH: Int = 22, onClick: (View) -> Unit): LinearLayout {
         val (bg, fg) = when (style) {
             Style.PRIMARY -> ACCENT to ON_ACCENT
             Style.SECONDARY -> SURFACE3 to TEXT
@@ -349,7 +350,7 @@ object Ui {
         }
         val row = horizontal(c, Gravity.CENTER)
         row.minimumHeight = u(height)
-        row.setPadding(u(22), 0, u(22), 0)
+        row.setPadding(u(padH), 0, u(padH), 0)
         val base = if (theme.raisedControls && style == Style.SECONDARY) reliefSurface(height / 2f)
             else if (style == Style.GHOST) round(Color.TRANSPARENT, height / 2f, STROKE, 1.5f) else round(bg, height / 2f)
         row.background = pressable(base, height / 2f)
