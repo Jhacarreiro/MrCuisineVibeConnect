@@ -104,6 +104,7 @@ class RobotHost(
     }
 
     override val skipsPreheat: Boolean get() = true
+    override val machineMode: String get() = app.prefs.mode.name
 
     /** Le bouton « Passer le préchauffage » du robot : MachineController.skipPreheat le revérifie. */
     override fun skipPreheat(): CommandResult = verdict { cb -> app.machine.skipPreheat(cb) }

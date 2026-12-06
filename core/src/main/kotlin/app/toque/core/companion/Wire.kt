@@ -269,6 +269,16 @@ data class MachineWire(
      * faux. Écrit seulement quand il est vrai : absent = base éveillée, ou robot plus ancien, qui ne le dit pas.
      */
     val standby: Boolean = false,
+    /**
+     * Niveau de vitesse que la base renvoie (0 à 10), mesuré d'après le régime de la lame ; la vitesse demandée
+     * reste `job.speed`. Sur une base qui ne mesure pas le régime, la vitesse demandée qu'elle renvoie. Toujours
+     * écrit (absent : robot plus ancien).
+     */
+    val speedLevel: Int = 0,
+    /** Régime de la lame mesuré par la base, en tours/min (0 sur une base qui ne le mesure pas). Toujours écrit. */
+    val rpm: Int = 0,
+    /** `HARDWARE`, `DEMO` ou `TWIN` ([CompanionHost.machineMode]). Écrit seulement s'il est connu. */
+    val mode: String = "",
 ) {
     fun toMap(): Map<String, Any?> = linkedMapOf<String, Any?>("link" to link, "linkLabel" to linkLabel, "ready" to ready,
         "faultCode" to faultCode, "faultMessage" to faultMessage, "hasSample" to hasSample, "tempC" to tempC,
@@ -279,6 +289,9 @@ data class MachineWire(
         if (!weightValid) put("weightValid", false)
         put("heating", heating)
         if (standby) put("standby", true)
+        put("speedLevel", speedLevel)
+        put("rpm", rpm)
+        if (mode.isNotEmpty()) put("mode", mode)
     }
 
     companion object {
@@ -286,7 +299,8 @@ data class MachineWire(
             W.b(m, "ready"), W.s(m, "faultCode"), W.s(m, "faultMessage"), W.b(m, "hasSample"), W.i(m, "tempC"),
             W.i(m, "targetTempC"), W.b(m, "hot"), W.i(m, "weightG"), W.b(m, "scaleStable"), W.b(m, "lidOpen"),
             W.b(m, "bowlDetected"), W.b(m, "bowlRemoved"), W.b(m, "motorOn"), W.b(m, "heaterOn"), W.b(m, "turbo"),
-            m["tempKnown"] as? Boolean ?: true, m["weightValid"] as? Boolean ?: true, W.b(m, "heating"), W.b(m, "standby"))
+            m["tempKnown"] as? Boolean ?: true, m["weightValid"] as? Boolean ?: true, W.b(m, "heating"), W.b(m, "standby"),
+            W.i(m, "speedLevel"), W.i(m, "rpm"), W.s(m, "mode"))
     }
 }
 

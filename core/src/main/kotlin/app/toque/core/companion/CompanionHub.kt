@@ -658,7 +658,7 @@ class CompanionHub(
     /** Température et poids inchangés depuis [a]. */
     private fun sameTelemetry(a: Snapshot?, b: Snapshot): Boolean = a != null &&
         a.actualTempC == b.actualTempC && a.targetTempC == b.targetTempC && a.weightG == b.weightG &&
-        a.scaleStable == b.scaleStable
+        a.scaleStable == b.scaleStable && a.speedLevel == b.speedLevel
 
     /** Nouvelle révision ; [structural] faux : télémesure seule (température, poids), sans réveiller une attente « quiet ». */
     private fun bumpLocked(structural: Boolean = true) {
@@ -1303,7 +1303,8 @@ class CompanionHub(
         val wall = clock.wallMs()
         val machine = MachineWire(s.link.name, s.link.label, s.ready, s.faultCode, s.faultMessage, s.hasSample,
             s.actualTempC, s.targetTempC, s.hot, s.weightG, s.scaleStable, s.lidOpen, s.bowlDetected, s.bowlRemoved,
-            s.motorOn, s.heaterOn, s.turboActive, tempKnown(s), weightValid(s), heating(s), s.standby)
+            s.motorOn, s.heaterOn, s.turboActive, tempKnown(s), weightValid(s), heating(s), s.standby,
+            s.speedLevel, s.rpm, host.machineMode)
         val job = if (!s.jobActive) null else {
             val pause = if (s.state != JobState.PAUSED) null else {
                 val autoAt = if (pauseSinceWall > 0) pauseSinceWall + pauseMaxMs else 0L
