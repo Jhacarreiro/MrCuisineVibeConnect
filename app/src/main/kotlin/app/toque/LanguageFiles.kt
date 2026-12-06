@@ -13,7 +13,8 @@ import java.util.Locale
  */
 object LanguageFiles {
     private const val PORTUGUESE = "pt-PT"
-    private const val BUNDLED_PORTUGUESE = "builtin:pt-PT"
+    // A slash keeps the settings value distinct from every filename-based custom language code.
+    private const val BUNDLED_PORTUGUESE = "builtin/pt-PT"
     private var customPortuguese = false
 
     fun options(): List<Pair<String, String>> = I18n.languages.map {
