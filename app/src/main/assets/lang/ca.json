@@ -324,8 +324,6 @@
   "Mixer quand même": "Tritura igualment",
   "Mode : %s": "Mode: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Mode %s: el motor del robot no es controla.",
-  "Mode clair": "Mode clar",
-  "Mode sombre": "Mode fosc",
   "Modifier l'ingrédient": "Edita l'ingredient",
   "Modifier la recette": "Edita la recepta",
   "Moins de personnes": "Menys persones",
@@ -1091,5 +1089,13 @@
   "ADB par Wi-Fi n'a pas pu être coupé.": "No s'ha pogut desactivar ADB per Wi-Fi.",
   "Monter %s": "Puja %s",
   "Descendre %s": "Baixa %s",
-  "Ordre par défaut": "Ordre per defecte"
+  "Ordre par défaut": "Ordre per defecte",
+  "Classique doux": "Clàssic suau",
+  "Couleurs du thème": "Colors del tema",
+  "Réinitialiser les couleurs": "Restableix els colors",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Restableix els colors del tema sense canviar la llum del comandament.",
+  "Toque original": "Toque original",
+  "Clair": "Clar",
+  "Sombre uni": "Fosc pla",
+  "Noël": "Nadal"
 }

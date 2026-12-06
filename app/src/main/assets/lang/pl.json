@@ -320,8 +320,6 @@
   "Mixer quand même": "Miksuj mimo to",
   "Mode : %s": "Tryb: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Tryb %s: silnik robota nie jest sterowany.",
-  "Mode clair": "Tryb jasny",
-  "Mode sombre": "Tryb ciemny",
   "Modifier l'ingrédient": "Edytuj składnik",
   "Modifier la recette": "Edytuj przepis",
   "Moins de personnes": "Mniej porcji",
@@ -1098,5 +1096,13 @@
   "ADB par Wi-Fi n'a pas pu être coupé.": "Nie udało się wyłączyć ADB przez Wi-Fi.",
   "Monter %s": "Przesuń w górę: %s",
   "Descendre %s": "Przesuń w dół: %s",
-  "Ordre par défaut": "Domyślna kolejność"
+  "Ordre par défaut": "Domyślna kolejność",
+  "Classique doux": "Miękka klasyka",
+  "Couleurs du thème": "Kolory motywu",
+  "Réinitialiser les couleurs": "Resetuj kolory",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Przywraca kolory motywu bez zmiany podświetlenia pokrętła.",
+  "Toque original": "Oryginalny Toque",
+  "Clair": "Jasny",
+  "Sombre uni": "Płaski ciemny",
+  "Noël": "Boże Narodzenie"
 }

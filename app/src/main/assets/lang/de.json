@@ -324,8 +324,6 @@
   "Mixer quand même": "Trotzdem mixen",
   "Mode : %s": "Modus: %s",
   "Mode %s : le moteur du robot n'est pas piloté.": "Modus %s: Der Motor des Roboters wird nicht angesteuert.",
-  "Mode clair": "Heller Modus",
-  "Mode sombre": "Dunkler Modus",
   "Modifier l'ingrédient": "Zutat bearbeiten",
   "Modifier la recette": "Rezept bearbeiten",
   "Moins de personnes": "Weniger Personen",
@@ -1091,5 +1089,13 @@
   "ADB par Wi-Fi n'a pas pu être coupé.": "ADB über WLAN konnte nicht ausgeschaltet werden.",
   "Monter %s": "%s nach oben",
   "Descendre %s": "%s nach unten",
-  "Ordre par défaut": "Standardreihenfolge"
+  "Ordre par défaut": "Standardreihenfolge",
+  "Classique doux": "Sanfter Klassiker",
+  "Couleurs du thème": "Designfarben",
+  "Réinitialiser les couleurs": "Farben zurücksetzen",
+  "Rétablit les couleurs du thème sans modifier la lumière de la molette.": "Stellt die Farben des Designs wieder her, ohne das Licht des Drehknopfs zu ändern.",
+  "Toque original": "Toque Original",
+  "Clair": "Hell",
+  "Sombre uni": "Dunkel ohne Verlauf",
+  "Noël": "Weihnachten"
 }
