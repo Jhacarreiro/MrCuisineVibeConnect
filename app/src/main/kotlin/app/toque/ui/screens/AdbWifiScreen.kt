@@ -82,7 +82,7 @@ class AdbWifiScreen(a: MainActivity) : Screen(a) {
         card.addView(where)
         root.addView(card, Ui.lp())
 
-        root.addView(Ui.text(c, Ui.guillemets(tr("Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.")),
+        root.addView(Ui.text(c, Ui.guillemets(tr("Coupé par défaut et après chaque redémarrage du robot. À activer seulement sur le Wi-Fi de la maison : un ordinateur dont la clé ADB est enregistrée peut tout faire sur le robot, et un ordinateur inconnu fait apparaître « Autoriser le débogage USB ? » sur l'écran. Refusez si ce n'est pas le vôtre.")),
             16f, Ui.TEXT2).apply { setLineSpacing(0f, 1.15f) }, Ui.lp(l = 8, t = 14, r = 8))
 
         focus = KnobFocus(watch, object : KnobFocus.Slots {

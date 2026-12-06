@@ -1084,7 +1084,7 @@
   "Désactivé": "Desactivado",
   "Adresse du robot": "Dirección del robot",
   "Connectez le robot au Wi-Fi de la maison dans les Paramètres Android.": "Conecta el robot al wifi de casa en los ajustes de Android.",
-  "Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.": "Desactivado por defecto y tras cada reinicio del robot. Solo pueden conectarse los ordenadores cuya clave ADB esté guardada en el robot.",
+  "Coupé par défaut et après chaque redémarrage du robot. À activer seulement sur le Wi-Fi de la maison : un ordinateur dont la clé ADB est enregistrée peut tout faire sur le robot, et un ordinateur inconnu fait apparaître « Autoriser le débogage USB ? » sur l'écran. Refusez si ce n'est pas le vôtre.": "Desactivado por defecto y tras cada reinicio del robot. Actívalo solo en el wifi de casa: un ordenador cuya clave ADB esté guardada puede hacer cualquier cosa en el robot, y un ordenador desconocido hace aparecer «¿Permitir depuración USB?» en la pantalla. Rechaza si no es el tuyo.",
   "ADB par Wi-Fi n'a pas pu être activé.": "No se ha podido activar ADB por wifi.",
   "ADB par Wi-Fi n'a pas pu être coupé.": "No se ha podido desactivar ADB por wifi.",
   "Monter %s": "Subir %s",

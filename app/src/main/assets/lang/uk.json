@@ -1084,7 +1084,7 @@
   "Désactivé": "Вимкнено",
   "Adresse du robot": "Адреса робота",
   "Connectez le robot au Wi-Fi de la maison dans les Paramètres Android.": "Підключіть робота до домашньої мережі Wi-Fi у налаштуваннях Android.",
-  "Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.": "Вимкнено за замовчуванням і після кожного перезапуску робота. Під'єднатися можуть лише комп'ютери, ключ ADB яких збережено на цьому роботі.",
+  "Coupé par défaut et après chaque redémarrage du robot. À activer seulement sur le Wi-Fi de la maison : un ordinateur dont la clé ADB est enregistrée peut tout faire sur le robot, et un ordinateur inconnu fait apparaître « Autoriser le débogage USB ? » sur l'écran. Refusez si ce n'est pas le vôtre.": "Вимкнено за замовчуванням і після кожного перезапуску робота. Вмикайте лише в домашній мережі Wi-Fi: комп'ютер, ключ ADB якого збережено, може робити на роботі будь-що, а невідомий комп'ютер викликає на екрані запит «Дозволити налагодження USB?». Відхиліть його, якщо це не ваш комп'ютер.",
   "ADB par Wi-Fi n'a pas pu être activé.": "Не вдалося увімкнути ADB через Wi-Fi.",
   "ADB par Wi-Fi n'a pas pu être coupé.": "Не вдалося вимкнути ADB через Wi-Fi.",
   "Monter %s": "Перемістити вгору: %s",

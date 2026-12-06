@@ -1084,7 +1084,7 @@
   "Désactivé": "Aus",
   "Adresse du robot": "Adresse des Roboters",
   "Connectez le robot au Wi-Fi de la maison dans les Paramètres Android.": "Verbinden Sie den Roboter in den Android-Einstellungen mit dem WLAN zu Hause.",
-  "Coupé par défaut et après chaque redémarrage du robot. Seuls les ordinateurs dont la clé ADB est enregistrée sur le robot peuvent s'y connecter.": "Standardmäßig und nach jedem Neustart des Roboters aus. Nur Computer, deren ADB-Schlüssel auf dem Roboter gespeichert ist, können sich verbinden.",
+  "Coupé par défaut et après chaque redémarrage du robot. À activer seulement sur le Wi-Fi de la maison : un ordinateur dont la clé ADB est enregistrée peut tout faire sur le robot, et un ordinateur inconnu fait apparaître « Autoriser le débogage USB ? » sur l'écran. Refusez si ce n'est pas le vôtre.": "Standardmäßig und nach jedem Neustart des Roboters aus. Nur im WLAN zu Hause einschalten: Ein Computer, dessen ADB-Schlüssel gespeichert ist, kann auf dem Roboter alles tun, und ein unbekannter Computer lässt „USB-Debugging zulassen?“ auf dem Bildschirm erscheinen. Lehne ab, wenn es nicht deiner ist.",
   "ADB par Wi-Fi n'a pas pu être activé.": "ADB über WLAN konnte nicht eingeschaltet werden.",
   "ADB par Wi-Fi n'a pas pu être coupé.": "ADB über WLAN konnte nicht ausgeschaltet werden.",
   "Monter %s": "%s nach oben",

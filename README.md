@@ -231,7 +231,8 @@ distributions not tested yet.
   button stays on top of the stock app when you open it.
 - **ADB over Wi-Fi on demand**: *Settings › Advanced › ADB over Wi-Fi* turns it on or off from the
   robot's screen, with no cable or PC, and shows the address to type (`adb connect <IP>:5555`). Off by
-  default and after every restart; only computers whose ADB key is already saved on the robot can connect.
+  default and after every restart. Home Wi-Fi only: a computer whose ADB key is saved can do anything on the
+  robot, and an unknown computer brings up *Allow USB debugging?* on the robot's screen (refuse it if it is not yours).
 - **Updates from GitHub**: *Settings › Updates* checks this repository's
   [Releases](https://github.com/Wuki60/MrCuisineVibeConnect/releases) and installs the new version
   (silently on a rooted robot, then Toque restarts). Refused while a program is running. Recent
