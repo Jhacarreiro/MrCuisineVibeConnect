@@ -469,6 +469,8 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int) : 
                 // Réglage adopté : la cuisson manuelle part de lui (sinon celui de la recette, comme avant).
                 a.push(ManualScreen(a, m))
             }, Ui.lp(t = 6))
+        } else {
+            panel.addView(manualButton(46, 16f), Ui.lp(t = 6))
         }
         val blocked = violations.isNotEmpty() || (step.needsReview && index !in reviewed)
         Ui.setButtonEnabled(startBtn, !blocked)
@@ -589,7 +591,17 @@ class CookScreen(a: MainActivity, private val recipe: Recipe, startStep: Int) : 
                 IngredientsCard.show(a, recipe)
             }, Ui.lp(t = 8))
         }
+        panel.addView(manualButton(56, 17f), Ui.lp(t = 8))
     }
+
+    /**
+     * Cuisson manuelle par-dessus la recette (#149, raffale31 : étapes Mealie sans réglage reconnu) : le
+     * retour ramène à cette même étape, la recette reste ouverte.
+     */
+    private fun manualButton(height: Int, size: Float): View =
+        Ui.button(c, tr("Cuisson manuelle"), Ui.Style.GHOST, Icon.Kind.KNOB, height = height, textSize = size) {
+            a.push(ManualScreen(a))
+        }
 
     /** « Minuteur 30 min » à lancer, ou celui de cette étape qui tourne (un appui ouvre les minuteurs). */
     private fun refreshOffer() {
