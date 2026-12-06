@@ -15,7 +15,7 @@ object LanguageFiles {
     private const val PORTUGUESE = "pt-PT"
     private var customPortuguese = false
 
-    fun resolve(setting: String, systemLanguage: String = Locale.getDefault().toLanguageTag()): Language {
+    fun resolve(setting: String, systemLanguage: String = Locale.getDefault().language): Language {
         val language = I18n.resolve(setting, systemLanguage)
         if (setting != I18n.AUTO || language.code != PORTUGUESE || customPortuguese) return language
 
