@@ -178,8 +178,10 @@ class MainActivity : Activity() {
         SyncService.schedule(this)
         push(HomeScreen(this))
         // L'appli d'origine ouvre sur la cuisson manuelle. L'accueil reste dessous : le bouton
-        // retour y ramène, et les cartes de l'accueil continuent de suivre la cuisson.
-        if (prefs.startManual) push(ManualScreen(this))
+        // retour y ramène, et les cartes de l'accueil continuent de suivre la cuisson. Seulement au
+        // démarrage de Toque : pas quand l'activité est recréée (langue, thème) ni sous les Réglages rouverts.
+        if (prefs.startManual && !startScreenShown && !reopenSettings) push(ManualScreen(this))
+        startScreenShown = true
         if (reopenSettings) {
             reopenSettings = false
             push(SettingsScreen.reopened(this))
@@ -1156,6 +1158,8 @@ class MainActivity : Activity() {
 
     companion object {
         private var reopenSettings = false
+        /** L'écran de démarrage choisi (cuisson manuelle) a déjà été ouvert dans ce processus. */
+        private var startScreenShown = false
         private const val STORAGE_REQUEST = 7
         /** L'appli Magisk sous son nom d'origine (son réglage « Masquer l'appli » lui en donne un autre). */
         const val MAGISK_PACKAGE = "com.topjohnwu.magisk"
