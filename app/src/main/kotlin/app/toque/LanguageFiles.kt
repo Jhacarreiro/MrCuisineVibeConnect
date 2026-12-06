@@ -49,9 +49,9 @@ object LanguageFiles {
         for (f in dir?.listFiles().orEmpty().sortedBy { it.name }) {
             if (!f.name.endsWith(".json")) continue
             val language = read(f.name, log) { f.readText() } ?: continue
-            if (language.code.equals(PORTUGUESE, ignoreCase = true)) {
-                customPortuguese = true
+            if (!customPortuguese && language.code.equals(PORTUGUESE, ignoreCase = true)) {
                 found.removeAll { it.code.equals(PORTUGUESE, ignoreCase = true) }
+                customPortuguese = true
             }
             found += language
         }
