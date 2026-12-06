@@ -56,7 +56,10 @@ object I18n {
     }
 
     /** Langue effective d'après le réglage (« auto » ou un code) et la langue du système. */
-    fun resolve(setting: String?, systemLanguage: String, candidates: List<Language> = languages): Language =
+    fun resolve(setting: String?, systemLanguage: String): Language =
+        resolveAmong(setting, systemLanguage, languages)
+
+    fun resolveAmong(setting: String?, systemLanguage: String, candidates: List<Language>): Language =
         if (setting.isNullOrBlank() || setting == AUTO) find(systemLanguage, candidates) ?: find("en", candidates) ?: FRENCH
         else find(setting, candidates) ?: FRENCH
 

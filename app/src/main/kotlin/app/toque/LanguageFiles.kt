@@ -31,7 +31,7 @@ object LanguageFiles {
         // Keep existing language resolution and exclude only the new built-in pack until chosen.
         val languages = I18n.languages
         val candidates = if (customPortuguese) languages else languages.filterNot { it.code == PORTUGUESE }
-        return I18n.resolve(setting, systemLanguage, candidates)
+        return I18n.resolveAmong(setting, systemLanguage, candidates)
     }
 
     fun install(context: Context, log: Logbook) {
