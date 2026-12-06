@@ -16,6 +16,7 @@ class LanguageFilesTest {
 
     @Test fun bundledPortugueseIsOptInSoAutomaticKeepsTheExistingCatalogueLanguage() {
         assertEquals("en", LanguageFiles.resolve(I18n.AUTO, "pt").code)
+        assertEquals("en", LanguageFiles.resolve("", "pt").code)
         assertEquals("fr", LanguageFiles.resolve("pt-BR", "pt").code)
         assertEquals("fr", LanguageFiles.resolve("pt-PT", "pt").code)
         val portuguese = LanguageFiles.options().single { it.second == "Português (Portugal)" }.first

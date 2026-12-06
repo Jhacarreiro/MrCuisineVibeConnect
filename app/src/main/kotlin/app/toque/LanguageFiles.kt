@@ -31,7 +31,7 @@ object LanguageFiles {
 
         // Only a new selection of the built-in pack should switch the automatic Lidl catalogue.
         return I18n.languages.firstOrNull { it.locale.language == "pt" && it.code != PORTUGUESE }
-            ?: if (setting == I18n.AUTO) I18n.resolve(I18n.AUTO, "en") else I18n.FRENCH
+            ?: if (setting.isBlank() || setting == I18n.AUTO) I18n.resolve(I18n.AUTO, "en") else I18n.FRENCH
     }
 
     fun install(context: Context, log: Logbook) {
